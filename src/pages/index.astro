@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteData } from '@/data/siteData';
+---
+
+<BaseLayout>
+  <main class="wrapper">
+    <img
+      class="logo"
+      src={siteData.logo.src}
+      alt={siteData.logo.alt}
+      width={siteData.logo.width}
+      height={siteData.logo.height}
+    />
+  </main>
+</BaseLayout>
