@@ -1,0 +1,31 @@
+---
+import { siteData } from '@/data/siteData';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">{siteData.hero.eyebrow}</span>
+      <h1 id="hero-heading">{siteData.hero.headline}</h1>
+      <p class="hero-subline">{siteData.hero.subline}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={siteData.hero.primaryCta.href}>
+          {siteData.hero.primaryCta.label}
+        </a>
+        <a class="btn btn-secondary" href={siteData.hero.secondaryCta.href}>
+          {siteData.hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <ul class="trust-bar" aria-label="Vertrauensmerkmale">
+        {siteData.hero.trustItems.map((item) => (
+          <li>
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

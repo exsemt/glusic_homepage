@@ -1,0 +1,28 @@
+---
+import { siteData } from '@/data/siteData';
+---
+
+<section id="referenzen" class="section section-alt" aria-labelledby="references-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="references-heading">{siteData.references.title}</h2>
+      <p>{siteData.references.subtitle}</p>
+    </div>
+
+    <div class="grid-2">
+      {siteData.references.items.map((ref) => (
+        <article class="card">
+          <span class="badge">{ref.badge}</span>
+          <h3>{ref.name}</h3>
+          <p>{ref.description}</p>
+          <a class="ref-link" href={ref.url} target="_blank" rel="noopener noreferrer">
+            <span>{ref.domain}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
