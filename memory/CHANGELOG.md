@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – CI-Workflow: getestetes Build wird deployt
+- **Was:** `.github/workflows/deploy.yml` („CI & Deploy“) neu strukturiert: Job `test` (Checkout, Node aus `.tool-versions`, `npm ci`, `npm test`) läuft bei Pull Requests, Push auf `master` und `workflow_dispatch`; nur auf `master` lädt er das getestete `dist/` per `actions/upload-pages-artifact@v5` hoch. Job `deploy` (nur `master`, nach grünem `test`) veröffentlicht dieses Artefakt mit `actions/deploy-pages@v5`. `withastro/action` entfällt, `pages`/`id-token`-Rechte nur noch im Deploy-Job, `concurrency: pages` verhindert parallele Deploys.
+- **Warum:** Vorher wurde zweimal gebaut und ein anderes Build deployt als getestet; Node-Version jetzt identisch mit lokal.
+- **Verifikation:** YAML geprüft, `npm test` lokal grün; CI-Lauf im Pull Request #4.
+
 ## 2026-12-20 – Neues Logo „glusic.de“ (Entwurf A: g-Monogramm)
 - **Was:** Altes, falsches `public/logo.png` („eXsemt“) entfernt. Neu: `public/logo.svg` (Wortmarke mit g-Monogramm), `public/favicon.svg` (per `<link rel="icon">` eingebunden), `public/og-image.png` (1200×630, Quelle `assets-src/og-image.svg`, gerendert mit `rsvg-convert`). `og:image`/`twitter:image` zeigen jetzt auf `og-image.png` inkl. Breite, Höhe und Alt-Text. g-Monogramm als Inline-SVG im Header. `siteData.ts` um `favicon` und `ogImage` erweitert. Smoke-Test prüft die neuen Dateien, `og:image`-URL und Favicon-Link. `.claude/launch.json` für die Vorschau angelegt.
 - **Warum:** Das alte Logo trug einen falschen Namen und war als Link-Vorschau viel zu klein (408×140); ein Favicon fehlte.
