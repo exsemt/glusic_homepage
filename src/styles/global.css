@@ -1,0 +1,36 @@
+:root {
+  --bg-color: #28313a;
+  --text-color: #5c5c5c;
+  --font-serif: Georgia, 'Times New Roman', Times, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-color);
+  font-size: 12px;
+  font-family: var(--font-serif);
+  color: var(--text-color);
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
