@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Branch- & Memory-Regel vor Commits verankert
+- **Was:** Änderungen auf Feature-Branch `feat/b2b-landingpage` verschoben (`master` zurück auf `origin/master`), Pflichtregel „`memory/` immer vollständig vor jedem Commit aktualisieren + Feature-Branches nutzen“ in `AGENTS.md` und `memory/APPLICATION.md` ergänzt.
+- **Warum:** Saubere Trennung zwischen `master` (Produktion) und Feature-Branches sowie verlässliche Memory-Aktualisierung vor jedem Commit.
+- **Verifikation:** `git branch` geprüft (`feat/b2b-landingpage` aktiv, `master` auf `origin/master`).
+
 ## 2026-12-20 – E-Mail auf info@glusic.de gesetzt & WhatsApp vorerst auskommentiert
 - **Was:** `email` in `src/data/siteData.ts` auf `info@glusic.de` aktualisiert; WhatsApp-Karte in `ContactSection.astro` und schwebenden WhatsApp-Button in `Footer.astro` auskommentiert; `src/pages/datenschutz.astro` und `memory/APPLICATION.md` angepasst.
 - **Warum:** Eigene Domain-E-Mail-Adresse nutzen; WhatsApp wird später mit separater Nummer aktiviert.

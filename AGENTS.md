@@ -69,9 +69,12 @@ npm run preview   # Produktions-Build lokal testen
 2. **Plan-First bei neuen Features / größeren Änderungen:**
    - Erstelle zuerst einen kompakten Plan in `memory/plans/<feature-name>.md` (Ziel, Architektur/Module, offene Entscheidungen, Verifikationsschritte) und warte auf die Freigabe des Nutzers, bevor Code geschrieben wird.
    - Ausnahme für kleine Änderungen (z. B. reine Textkorrektur oder kleiner CSS-Fix in einer Datei ohne Strukturänderung): direkt umsetzen, bauen und in `memory/CHANGELOG.md` dokumentieren.
-3. **Nach jeder Umsetzung (im selben Schritt):**
+3. **Nach jeder Umsetzung & immer VOR jedem Commit:**
+   - Aktualisiere **immer vor dem `git commit`** den Ordner `memory/` vollständig (`memory/CHANGELOG.md`, `memory/APPLICATION.md` und ggf. `memory/plans/`), ohne vorher nachzufragen.
    - Ergänze einen Eintrag ganz oben in `memory/CHANGELOG.md` (Datum, Was, Warum, Verifikation).
-   - Aktualisiere `memory/APPLICATION.md`, sobald sich Architektur, Seiten, Module oder Konfiguration geändert haben.
+   - Aktualisiere `memory/APPLICATION.md`, sobald sich Architektur, Seiten, Module, Kontaktdaten oder Konfiguration geändert haben.
+4. **Git-Workflow:**
+   - Neue Features/Änderungen immer auf einem eigenen Feature-Branch entwickeln und committen (nicht direkt auf `master`).
 
 ---
 

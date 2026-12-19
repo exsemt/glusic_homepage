@@ -1,6 +1,6 @@
 # Application State (`APPLICATION.md`) – Glusic Homepage
 
-Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.glusic.de`). Vor jeder Aufgabe lesen und nach jeder Änderung direkt (ohne Rückfrage) aktuell halten – das gilt auch für `memory/CHANGELOG.md` und `memory/plans/`.
+Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.glusic.de`). Vor jeder Aufgabe lesen und **immer vor jedem Commit** direkt (ohne Rückfrage) vollständig aktuell halten – das gilt auch für `memory/CHANGELOG.md` und `memory/plans/`. Neue Features/Änderungen immer auf einem eigenen Branch committen.
 
 ---
 
