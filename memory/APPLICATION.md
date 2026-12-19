@@ -1,0 +1,34 @@
+# Application State (`APPLICATION.md`) – Glusic Homepage
+
+Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.glusic.de`). Vor jeder Aufgabe lesen und **immer vor jedem Commit** direkt (ohne Rückfrage) vollständig aktuell halten – das gilt auch für `memory/CHANGELOG.md` und `memory/plans/`. Neue Features/Änderungen immer auf einem eigenen Branch committen.
+
+---
+
+## Architektur & Tech-Stack
+
+- **Framework:** Astro 4 (`^4.16.18`), `output: 'static'`, `inlineStylesheets: 'always'`, `compressHTML: true`
+- **Sprache:** TypeScript (`^5.7.2`, `strict` via `astro/tsconfigs/strict`, Pfadalias `@/* -> src/*`)
+- **Node-Version:** `nodejs 24.18.0` (`.tool-versions` für `asdf`, Node `24` in CI)
+- **Styling:** Natives CSS (`src/styles/global.css`) mit CSS-Variablen („Clean Tech meets Handwerk“, `#0F172A`, `#1E3A8A`, `#2563EB`, `#25D366`, `#F8FAFC`) – kein externes CSS-/JS-Framework
+- **Hosting & CI/CD:** GitHub Pages via `.github/workflows/deploy.yml` (`actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`), Trigger bei Push auf `master` oder `workflow_dispatch`. Custom Domain über `public/CNAME` (`www.glusic.de`).
+
+## Aktuelle Seiten & Module
+
+- `src/pages/index.astro`: B2B-One-Page-Website für Selbstständige, Freelancer, Kanzleien, Berater, lokale Dienstleister und Handwerksbetriebe.
+  - `src/components/Header.astro`: Sticky Navigation + Mobile-Menü.
+  - `src/components/HeroSection.astro`: Haupt-Headline, Subline, 2 CTAs, Trust-Bar.
+  - `src/components/BenefitsSection.astro`: 3 Vorteile mit Inline-SVGs.
+  - `src/components/ReferencesSection.astro`: Referenzen (`xsatz.de`, `malermeister-andres-heidalin.de`).
+  - `src/components/PricingSection.astro`: 3 Pakete (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
+  - `src/components/FaqSection.astro`: Natives `<details>`/`<summary>`-Akkordeon.
+  - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert).
+  - `src/components/Footer.astro`: Footer (schwebender WhatsApp-Button vorerst auskommentiert).
+- `src/pages/impressum.astro`: Vollständiges Impressum (Vladimir Glusic, Brookdeich 248a, 21029 Hamburg, USt-IdNr. DE465193430).
+- `src/pages/datenschutz.astro`: DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail/WhatsApp, Google Analytics, Betroffenenrechte).
+- `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags, Canonical-URL und Google Analytics (`G-17PJP7TB78`).
+- `src/data/siteData.ts`: Typisierte Single Source of Truth (`SiteConfig` / `siteData`).
+- `public/`: `CNAME` (`www.glusic.de`), `logo.png`.
+
+## Verifikation
+
+- `npm run build` erzeugt statisches HTML/Assets in `dist/` (3 Seiten: `/index.html`, `/impressum/index.html`, `/datenschutz/index.html` + `CNAME` + `logo.png`).

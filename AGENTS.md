@@ -39,7 +39,12 @@ npm run preview   # Produktions-Build lokal testen
 .
 ├── AGENTS.md                          # KI-Dokumentation & Architektur-Regeln
 ├── .github/workflows/deploy.yml       # GitHub-Actions-Deployment auf GitHub Pages (Branch: master)
+├── .tool-versions                     # Node-Version für asdf (nodejs 24.18.0)
 ├── astro.config.mjs                   # Astro-Konfiguration (site URL, Inline-Styles, HTML-Komprimierung)
+├── memory/                            # Projekt-Gedächtnis (vor jeder Aufgabe lesen, danach aktualisieren)
+│   ├── APPLICATION.md                 # Aktueller Architektur-, Seiten- und Technikstand
+│   ├── CHANGELOG.md                   # Chronologische Änderungsliste (neueste oben)
+│   └── plans/                         # Feature-Pläne vor der Umsetzung
 ├── package.json                       # Skripte & minimale Abhängigkeiten (astro, typescript)
 ├── tsconfig.json                      # Striktes TypeScript mit @/*-Pfadalias
 ├── public/                            # Statische Dateien (werden 1:1 nach dist/ kopiert)
@@ -58,7 +63,22 @@ npm run preview   # Produktions-Build lokal testen
 
 ---
 
-## 4. Workflows für häufige Erweiterungen
+## 4. Project Memory & Plan-First-Workflow
+
+1. **Vor jeder Aufgabe:** Lies `memory/APPLICATION.md`, um den aktuellen Stand zu kennen.
+2. **Plan-First bei neuen Features / größeren Änderungen:**
+   - Erstelle zuerst einen kompakten Plan in `memory/plans/<feature-name>.md` (Ziel, Architektur/Module, offene Entscheidungen, Verifikationsschritte) und warte auf die Freigabe des Nutzers, bevor Code geschrieben wird.
+   - Ausnahme für kleine Änderungen (z. B. reine Textkorrektur oder kleiner CSS-Fix in einer Datei ohne Strukturänderung): direkt umsetzen, bauen und in `memory/CHANGELOG.md` dokumentieren.
+3. **Nach jeder Umsetzung & immer VOR jedem Commit:**
+   - Aktualisiere **immer vor dem `git commit`** den Ordner `memory/` vollständig (`memory/CHANGELOG.md`, `memory/APPLICATION.md` und ggf. `memory/plans/`), ohne vorher nachzufragen.
+   - Ergänze einen Eintrag ganz oben in `memory/CHANGELOG.md` (Datum, Was, Warum, Verifikation).
+   - Aktualisiere `memory/APPLICATION.md`, sobald sich Architektur, Seiten, Module, Kontaktdaten oder Konfiguration geändert haben.
+4. **Git-Workflow:**
+   - Neue Features/Änderungen immer auf einem eigenen Feature-Branch entwickeln und committen (nicht direkt auf `master`).
+
+---
+
+## 5. Workflows für häufige Erweiterungen
 
 ### A. Texte, Titel oder Meta-Daten ändern
 1. Öffne `src/data/siteData.ts` und passe die entsprechenden Felder im Objekt `siteData` an.
@@ -71,7 +91,7 @@ npm run preview   # Produktions-Build lokal testen
 
 ---
 
-## 5. Strikte Regeln & Guardrails für KI-Agenten
+## 6. Strikte Regeln & Guardrails für KI-Agenten
 
 1. **Performance & Zero-Bloat-Prinzip:**
    - Installiere **niemals** unnötige schwere Client-Bibliotheken (wie jQuery, Bootstrap oder große Runtime-Frameworks), solange natives CSS/TypeScript ausreicht.

@@ -1,0 +1,39 @@
+---
+import { siteData } from '@/data/siteData';
+---
+
+<section id="vorteile" class="section" aria-labelledby="benefits-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="benefits-heading">{siteData.benefits.title}</h2>
+      <p>{siteData.benefits.subtitle}</p>
+    </div>
+
+    <div class="grid-3">
+      {siteData.benefits.items.map((item) => (
+        <article class="card">
+          <div class="icon-box" aria-hidden="true">
+            {item.icon === 'mobile' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="7" y="2" width="10" height="20" rx="2" />
+                <path d="M12 18h.01" stroke-linecap="round" />
+              </svg>
+            )}
+            {item.icon === 'message' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            )}
+            {item.icon === 'shield' && (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            )}
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

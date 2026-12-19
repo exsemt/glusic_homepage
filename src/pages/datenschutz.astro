@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { siteData } from '@/data/siteData';
+---
+
+<BaseLayout title="Datenschutzerklärung – glusic.de" description="Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten auf glusic.de.">
+  <Header />
+  <main class="container legal-page">
+    <h1>Datenschutzerklärung</h1>
+
+    <h2>1. Datenschutz auf einen Blick</h2>
+    <p>
+      Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Nachfolgend informieren wir Sie gemäß Art. 13 DSGVO darüber, welche Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Ihnen zustehen.
+    </p>
+
+    <h2>2. Verantwortliche Stelle</h2>
+    <p>
+      <strong>Vladimir Glusic</strong><br />
+      Brookdeich 248a<br />
+      21029 Hamburg<br />
+      Telefon: <a href={siteData.contact.phoneHref}>{siteData.contact.phoneDisplay}</a><br />
+      E-Mail: <a href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
+    </p>
+
+    <h2>3. Hosting (GitHub Pages)</h2>
+    <p>
+      Diese Website wird als statische Website über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Seiten werden technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Seite, Browsertyp und Betriebssystem) verarbeitet, um die Sicherheit und Stabilität des Betriebs zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
+    </p>
+
+    <h2>4. Kontaktaufnahme per Telefon oder E-Mail</h2>
+    <p>
+      Auf dieser Website werden keine Kontaktformulare eingesetzt. Wenn Sie per Telefon oder E-Mail Kontakt aufnehmen, werden Ihre angegebenen Kontaktdaten und Ihr Anliegen zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).
+    </p>
+
+    <h2>5. Webanalyse (Google Analytics)</h2>
+    <p>
+      Diese Website nutzt Google Analytics (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um die Nutzung der Website auszuwerten und das Angebot zu verbessern. Sie können die Erfassung durch entsprechende Browser-Einstellungen oder ein Browser-Add-on zur Deaktivierung von Google Analytics unterbinden.
+    </p>
+
+    <h2>6. Ihre Rechte als betroffene Person</h2>
+    <p>
+      Sie haben jederzeit das Recht auf Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu (Art. 77 DSGVO).
+    </p>
+
+    <p><a href="/">Zurück zur Startseite</a></p>
+  </main>
+  <Footer />
+</BaseLayout>

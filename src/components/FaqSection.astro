@@ -1,0 +1,26 @@
+---
+import { siteData } from '@/data/siteData';
+---
+
+<section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="faq-heading">{siteData.faq.title}</h2>
+      <p>{siteData.faq.subtitle}</p>
+    </div>
+
+    <div class="faq-list">
+      {siteData.faq.items.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.question}</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
