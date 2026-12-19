@@ -15,8 +15,10 @@ test('static assets and CNAME exist in dist/', () => {
   const cname = readDistFile('CNAME').trim();
   assert.equal(cname, 'www.glusic.de');
 
-  const logoPath = path.join(distDir, 'logo.png');
-  assert.ok(fs.existsSync(logoPath), 'Expected dist/logo.png to exist');
+  for (const asset of ['logo.svg', 'favicon.svg', 'og-image.png']) {
+    assert.ok(fs.existsSync(path.join(distDir, asset)), `Expected dist/${asset} to exist`);
+  }
+  assert.ok(!fs.existsSync(path.join(distDir, 'logo.png')), 'Old dist/logo.png must not exist');
 });
 
 test('index.html contains SEO meta tags, contact details, and legal links', () => {
@@ -26,6 +28,8 @@ test('index.html contains SEO meta tags, contact details, and legal links', () =
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.glusic\.de\/">/);
   assert.match(html, /property="og:title"/);
   assert.match(html, /name="twitter:card"/);
+  assert.match(html, /property="og:image" content="https:\/\/www\.glusic\.de\/og-image\.png"/);
+  assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
   assert.match(html, /info@glusic\.de/);
   assert.match(html, /\+49 \(0\) 40 41 355 264/);
   assert.match(html, /href="\/impressum"/);
