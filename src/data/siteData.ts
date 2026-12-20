@@ -43,6 +43,13 @@ export interface SiteConfig {
     src: string;
     alt: string;
   };
+  favicon: string;
+  ogImage: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
   navigation: NavItem[];
   hero: {
     eyebrow: string;
@@ -96,8 +103,15 @@ export const siteData: SiteConfig = {
   locale: 'de_DE',
   analyticsId: 'G-17PJP7TB78',
   logo: {
-    src: '/logo.png',
-    alt: 'Glusic Logo',
+    src: '/logo.svg',
+    alt: 'glusic.de Logo',
+  },
+  favicon: '/favicon.svg',
+  ogImage: {
+    src: '/og-image.png',
+    alt: 'glusic.de – Schnelle One-Page-Websites für Selbstständige, Kanzleien & Betriebe',
+    width: 1200,
+    height: 630,
   },
   navigation: [
     { label: 'Vorteile', href: '#vorteile' },

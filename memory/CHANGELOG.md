@@ -8,6 +8,15 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 - **Was:** In `src/data/siteData.ts` *Setup & Build* von `800 € – 1.500 €` auf `500 € – 1.500 €` (einmalig) und *Care & Hosting (Standard)* von `300 € – 400 €` auf `300 € – 500 €` (pro Jahr) geändert. *Care & Hosting (Aktiv)* bleibt `ab 50 €` pro Monat.
 - **Warum:** Neue Preisspannen laut Vorgabe des Inhabers.
 - **Verifikation:** `npm test` grün; neue Preise in `dist/index.html` geprüft.
+## 2026-12-20 – CI-Workflow: getestetes Build wird deployt
+- **Was:** `.github/workflows/deploy.yml` („CI & Deploy“) neu strukturiert: Job `test` (Checkout, Node aus `.tool-versions`, `npm ci`, `npm test`) läuft bei Pull Requests, Push auf `master` und `workflow_dispatch`; nur auf `master` lädt er das getestete `dist/` per `actions/upload-pages-artifact@v5` hoch. Job `deploy` (nur `master`, nach grünem `test`) veröffentlicht dieses Artefakt mit `actions/deploy-pages@v5`. `withastro/action` entfällt, `pages`/`id-token`-Rechte nur noch im Deploy-Job, `concurrency: pages` verhindert parallele Deploys.
+- **Warum:** Vorher wurde zweimal gebaut und ein anderes Build deployt als getestet; Node-Version jetzt identisch mit lokal.
+- **Verifikation:** YAML geprüft, `npm test` lokal grün; CI-Lauf im Pull Request #4.
+
+## 2026-12-20 – Neues Logo „glusic.de“ (Entwurf A: g-Monogramm)
+- **Was:** Altes, falsches `public/logo.png` („eXsemt“) entfernt. Neu: `public/logo.svg` (Wortmarke mit g-Monogramm), `public/favicon.svg` (per `<link rel="icon">` eingebunden), `public/og-image.png` (1200×630, Quelle `assets-src/og-image.svg`, gerendert mit `rsvg-convert`). `og:image`/`twitter:image` zeigen jetzt auf `og-image.png` inkl. Breite, Höhe und Alt-Text. g-Monogramm als Inline-SVG im Header. `siteData.ts` um `favicon` und `ogImage` erweitert. Smoke-Test prüft die neuen Dateien, `og:image`-URL und Favicon-Link. `.claude/launch.json` für die Vorschau angelegt.
+- **Warum:** Das alte Logo trug einen falschen Namen und war als Link-Vorschau viel zu klein (408×140); ein Favicon fehlte.
+- **Verifikation:** `npm test` grün (Typecheck, Build, 3 Smoke-Tests). Sichtprüfung im Preview-Server: Header-Logo sichtbar, `/favicon.svg`, `/og-image.png`, `/logo.svg` liefern 200, `/logo.png` 404.
 
 ## 2026-12-20 – Branch- & Memory-Regel vor Commits verankert
 - **Was:** Änderungen auf Feature-Branch `feat/b2b-landingpage` verschoben (`master` zurück auf `origin/master`), Pflichtregel „`memory/` immer vollständig vor jedem Commit aktualisieren + Feature-Branches nutzen“ in `AGENTS.md` und `memory/APPLICATION.md` ergänzt.
