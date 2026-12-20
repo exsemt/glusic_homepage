@@ -269,7 +269,7 @@ export const siteData: SiteConfig = {
           'Ihre Internetadresse (Domain)',
           'Sicherer Speicherplatz',
           'Regelmäßige Sicherungen',
-          'Bis zu 4 Text- oder Bildänderungen pro Jahr, flexibel über 12 Monate nutzbar',
+          'Bis zu 2 Text- oder Bildänderungen pro Jahr, flexibel über 12 Monate nutzbar',
         ],
         ctaLabel: 'Paket anfragen',
       },
@@ -298,14 +298,14 @@ export const siteData: SiteConfig = {
           'Nein. Im kurzen Gespräch klären wir alles Wichtige, und wir formulieren die Texte verständlich für Sie aus.',
       },
       {
-        question: 'Was passiert, wenn ich mehr als 4 Änderungen im Jahr brauche?',
+        question: 'Was passiert, wenn ich mehr als 2 Änderungen im Jahr brauche?',
         answer:
           'Kein Problem. Zusätzliche Änderungen sprechen wir vorher ab und rechnen sie fair nach Aufwand ab.',
       },
       {
         question: 'Verfallen ungenutzte Änderungen?',
         answer:
-          'Nein. Sie können Ihre 4 Änderungen über das ganze Jahr hinweg frei nutzen – einzeln oder gesammelt.',
+          'Nein. Sie können Ihre 2 Änderungen über das ganze Jahr hinweg frei nutzen – einzeln oder gesammelt.',
       },
       {
         question: 'Muss ich mich um die Technik kümmern?',

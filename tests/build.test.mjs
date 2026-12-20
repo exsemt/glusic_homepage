@@ -200,3 +200,9 @@ test('legal pages link back to start-page sections and use the legal layout', ()
   }
   assert.match(readDistFile('index.html'), /href="#preise"/, 'Start page keeps in-page anchors');
 });
+
+test('standard package includes 2 changes per year everywhere', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /Bis zu 2 Text- oder Bildänderungen pro Jahr/);
+  assert.doesNotMatch(html, /4 (Text-|Änderungen|Inhaltsänderungen)/);
+});
