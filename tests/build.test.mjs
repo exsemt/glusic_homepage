@@ -151,13 +151,12 @@ test('hero shows work samples with one high-priority image', () => {
   for (const img of imgs) assert.doesNotMatch(img, /loading="lazy"/, 'Hero images must not be lazy');
 });
 
-test('process section lists three steps and is in the navigation', () => {
+test('process section lists three steps', () => {
   const html = readDistFile('index.html');
   assert.match(html, /<section id="ablauf"/);
-  assert.match(html, /So läuft's ab|So läuft&#39;s ab|So läuft’s ab/);
+  assert.match(html, /So läuft die Zusammenarbeit ab/);
   const section = html.slice(html.indexOf('id="ablauf"'), html.indexOf('id="referenzen"'));
   assert.equal((section.match(/class="process-step/g) ?? []).length, 3);
-  assert.match(html, /href="#ablauf"/);
 });
 
 test('reveal animation is progressive and respects reduced motion', () => {
@@ -175,4 +174,35 @@ test('final review fixes: aria, reduced motion, print', () => {
   }
   assert.match(html, /@media \(prefers-reduced-motion: ?reduce\)\s*\{[^@]*\.faq-icon/, 'FAQ icon must not animate with reduced motion');
   assert.match(html, /@media print\s*\{[^@]*\.js \.reveal\s*\{[^}]*opacity:\s*1/);
+});
+
+test('prices start at "ab" with a struck-through former setup price', () => {
+  const html = readDistFile('index.html');
+  const pricing = html.slice(html.indexOf('id="preise"'), html.indexOf('id="faq"'));
+  for (const price of ['ab 500 €', 'ab 300 €', 'ab 50 €']) {
+    assert.ok(pricing.includes(price), `Expected price "${price}"`);
+  }
+  assert.doesNotMatch(pricing, /1\.500 €|– 500 €/, 'No upper price limits');
+  assert.match(pricing, /<s[^>]*>[^<]*ab 1\.000 €<\/s>/, 'Former setup price is struck through');
+  assert.match(pricing, /−50 %|-50 %|50 % Rabatt/);
+  const offers = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"ProfessionalService".*?)<\/script>/)[1]).hasOfferCatalog.itemListElement;
+  assert.deepEqual(offers.map((o) => o.priceSpecification.minPrice), [500, 300, 50]);
+  for (const offer of offers) assert.equal(offer.priceSpecification.maxPrice, undefined);
+});
+
+test('legal pages link back to start-page sections and use the legal layout', () => {
+  for (const page of ['impressum/index.html', 'datenschutz/index.html']) {
+    const html = readDistFile(page);
+    assert.doesNotMatch(html, /href="#(vorteile|ablauf|referenzen|preise|faq|kontakt)"/, `${page}: nav anchors must point to /#…`);
+    assert.match(html, /href="\/#preise"/);
+    assert.match(html, /class="legal-hero/);
+    assert.match(html, /class="legal-section/);
+  }
+  assert.match(readDistFile('index.html'), /href="#preise"/, 'Start page keeps in-page anchors');
+});
+
+test('standard package includes 2 changes per year everywhere', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /Bis zu 2 Text- oder Bildänderungen pro Jahr/);
+  assert.doesNotMatch(html, /4 (Text-|Änderungen|Inhaltsänderungen)/);
 });

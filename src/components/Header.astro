@@ -1,5 +1,9 @@
 ---
 import { siteData } from '@/data/siteData';
+
+// Auf Unterseiten (Impressum, Datenschutz) zeigen die Anker auf die Startseite.
+const base = Astro.url.pathname === '/' ? '' : '/';
+const link = (href: string) => (href.startsWith('#') ? `${base}${href}` : href);
 ---
 
 <header class="site-header">
@@ -18,10 +22,10 @@ import { siteData } from '@/data/siteData';
     <nav class="nav-desktop" aria-label="Hauptnavigation">
       <ul class="nav-links">
         {siteData.navigation.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+          <li><a href={link(item.href)}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen</a>
+      <a class="btn btn-primary" href={link('#kontakt')}>Unverbindlich anfragen</a>
     </nav>
 
     <button
@@ -41,10 +45,10 @@ import { siteData } from '@/data/siteData';
   <div id="nav-mobile" class="nav-mobile">
     <ul>
       {siteData.navigation.map((item) => (
-        <li><a href={item.href}>{item.label}</a></li>
+        <li><a href={link(item.href)}>{item.label}</a></li>
       ))}
     </ul>
-    <a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen</a>
+    <a class="btn btn-primary" href={link('#kontakt')}>Unverbindlich anfragen</a>
   </div>
 </header>
 

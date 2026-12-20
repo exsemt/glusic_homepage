@@ -18,6 +18,12 @@ const mailtoFor = (packageName: string) =>
         <article class={`price-card reveal${tier.featured ? ' card-featured' : ''}`}>
           {tier.featured && <span class="pricing-badge">Empfohlen</span>}
           <h3>{tier.name}</h3>
+          {tier.originalPrice && (
+            <div class="price-was">
+              <span class="visually-hidden">Bisher </span><s>{tier.originalPrice}</s>
+              {tier.discountLabel && <span class="price-discount">{tier.discountLabel}</span>}
+            </div>
+          )}
           <div class="price-value">{tier.price}</div>
           <div class="price-period">{tier.period}</div>
           <p>{tier.description}</p>

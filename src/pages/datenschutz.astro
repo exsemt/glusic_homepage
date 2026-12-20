@@ -1,20 +1,22 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import Header from '@/components/Header.astro';
-import Footer from '@/components/Footer.astro';
+import LegalPage from '@/components/LegalPage.astro';
 import { siteData } from '@/data/siteData';
 ---
 
-<BaseLayout title="Datenschutzerklärung – glusic.de" description="Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten auf glusic.de." noindex>
-  <Header />
-  <main class="container legal-page">
-    <h1>Datenschutzerklärung</h1>
-
+<LegalPage
+  title="Datenschutzerklärung – glusic.de"
+  heading="Datenschutzerklärung"
+  description="Datenschutzerklärung und Informationen zur Verarbeitung personenbezogener Daten auf glusic.de."
+  intro="Welche Daten beim Besuch dieser Website verarbeitet werden – kurz und verständlich erklärt."
+>
+  <section class="legal-section">
     <h2>1. Datenschutz auf einen Blick</h2>
     <p>
       Der Schutz Ihrer persönlichen Daten ist uns ein wichtiges Anliegen. Nachfolgend informieren wir Sie gemäß Art. 13 DSGVO darüber, welche Daten beim Besuch dieser Website verarbeitet werden und welche Rechte Ihnen zustehen.
     </p>
+  </section>
 
+  <section class="legal-section">
     <h2>2. Verantwortliche Stelle</h2>
     <p>
       <strong>Vladimir Glusic</strong><br />
@@ -23,17 +25,23 @@ import { siteData } from '@/data/siteData';
       Telefon: <a href={siteData.contact.phoneHref}>{siteData.contact.phoneDisplay}</a><br />
       E-Mail: <a href={`mailto:${siteData.contact.email}`}>{siteData.contact.email}</a>
     </p>
+  </section>
 
+  <section class="legal-section">
     <h2>3. Hosting (GitHub Pages)</h2>
     <p>
       Diese Website wird als statische Website über <strong>GitHub Pages</strong> (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Seiten werden technisch notwendige Server-Logdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Seite, Browsertyp und Betriebssystem) verarbeitet, um die Sicherheit und Stabilität des Betriebs zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).
     </p>
+  </section>
 
+  <section class="legal-section">
     <h2>4. Kontaktaufnahme per Telefon oder E-Mail</h2>
     <p>
       Auf dieser Website werden keine Kontaktformulare eingesetzt. Wenn Sie per Telefon oder E-Mail Kontakt aufnehmen, werden Ihre angegebenen Kontaktdaten und Ihr Anliegen zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).
     </p>
+  </section>
 
+  <section class="legal-section">
     <h2>5. Cookies, Analyse und externe Dienste</h2>
     <p>
       Diese Website setzt keine Cookies und verwendet keine Analyse-, Tracking- oder Werbedienste. Es werden keine Inhalte von Drittanbietern (z. B. Schriftarten, Karten oder Videos) eingebunden.
@@ -41,13 +49,14 @@ import { siteData } from '@/data/siteData';
     <p>
       Damit der Hinweis zu technisch notwendigen Funktionen nicht bei jedem Besuch erneut erscheint, wird nach einem Klick auf „OK“ ein Eintrag im lokalen Speicher Ihres Browsers (localStorage) abgelegt. Dieser Eintrag enthält keine personenbezogenen Daten, wird nicht an uns übertragen und kann jederzeit über die Einstellungen Ihres Browsers gelöscht werden (§ 25 Abs. 2 Nr. 2 TDDDG).
     </p>
+  </section>
 
+  <section class="legal-section">
     <h2>6. Ihre Rechte als betroffene Person</h2>
     <p>
       Sie haben jederzeit das Recht auf Auskunft über Ihre gespeicherten personenbezogenen Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen die Verarbeitung (Art. 21 DSGVO). Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu (Art. 77 DSGVO).
     </p>
 
-    <p><a href="/">Zurück zur Startseite</a></p>
-  </main>
-  <Footer />
-</BaseLayout>
+    
+  </section>
+</LegalPage>

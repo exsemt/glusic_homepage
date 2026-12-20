@@ -2,7 +2,7 @@ import { siteData } from '@/data/siteData';
 
 const absolute = (path: string) => new URL(path, siteData.siteUrl).toString();
 
-/** Liest „500 € – 1.500 €“ bzw. „ab 50 €“ als Zahlen. */
+/** Liest „ab 500 €“ bzw. „500 € – 1.500 €“ als Zahlen. */
 function parsePriceRange(price: string): { min: number; max?: number } {
   const numbers = (price.match(/\d[\d.]*/g) ?? []).map((n) => Number(n.replace(/\./g, '')));
   return { min: numbers[0] ?? 0, max: numbers[1] };
@@ -11,6 +11,7 @@ function parsePriceRange(price: string): { min: number; max?: number } {
 const unitCodeForPeriod: Record<string, string | undefined> = {
   'pro Jahr': 'ANN',
   'pro Monat': 'MON',
+  'im Monat': 'MON',
 };
 
 export function businessJsonLd() {
