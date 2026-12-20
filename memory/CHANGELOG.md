@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Fix: Paket-Buttons öffnen direkt eine E-Mail & Preis-Rahmen verbessert
+- **Was:** Die drei Buttons in `PricingSection.astro` („Unverbindlich anfragen“, „Paket anfragen“, „Beratung anfragen“) verlinken jetzt auf `mailto:info@glusic.de?subject=Anfrage: <Paket>` statt auf `#kontakt`. Nur das empfohlene Paket hat einen orangen Button, die anderen den neuen `.btn-outline` (blauer Rahmen). Empfohlenes Paket mit 2-px-Rahmen und Etikett „Empfohlen“. `scroll-padding-top: 88px` gegen den Sticky-Header. Smoke-Test prüft die drei `mailto:`-Links und den einen orangen Button.
+- **Warum:** Der Kontaktbereich steht am Seitenende; ein Klick auf `#kontakt` scrollte kaum und wirkte kaputt. Gewünscht ist, dass die Buttons wie die E-Mail-Karte direkt eine E-Mail öffnen – mit dem gewählten Paket im Betreff.
+- **Verifikation:** `npm test` grün (4 Tests); `mailto:`-Links im gebauten `dist/index.html` geprüft.
+
 ## 2026-12-20 – Farbpalette A „Tiefblau & Orange“ mit semantischen Farbvariablen
 - **Was:** Farbvariablen in `src/styles/global.css` von Farbtonnamen (`--color-slate-*`, `--color-blue-*`, `--color-white`) auf Rollen umgestellt (`--color-ink`, `--color-text*`, `--color-on-dark*`, `--color-surface*`, `--color-border`, `--color-primary*`, `--color-cta*`, `--color-on-cta`); hartkodierte Hex-Werte durch Variablen ersetzt. Palette A: Tiefblau `#0B1F3A` als dunkle Fläche, Blau `#2563EB` für Links/Akzente/Logo, **Orange `#F97316`** (Hover `#EA580C`) mit dunkler Schrift nur für Anfrage-Buttons (`.btn-primary`), „.de“ im Header heller (`#60A5FA`). Logo, Favicon und OG-Bild bleiben unverändert.
 - **Warum:** Buttons hatten dieselbe Farbe wie Logo und Links und fielen nicht auf; eine eigene CTA-Farbe lenkt den Blick auf die Anfrage. Farbwechsel sind künftig nur noch ein Variablenblock.

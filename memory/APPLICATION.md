@@ -19,7 +19,7 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
   - `src/components/HeroSection.astro`: Haupt-Headline, Subline, 2 CTAs, Trust-Bar.
   - `src/components/BenefitsSection.astro`: 3 Vorteile mit Inline-SVGs.
   - `src/components/ReferencesSection.astro`: Referenzen (`xsatz.de`, `malermeister-andres-heidalin.de`).
-  - `src/components/PricingSection.astro`: 3 Pakete (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
+  - `src/components/PricingSection.astro`: 3 Pakete (empfohlenes mit Etikett und orangem Button, übrige mit `.btn-outline`; Buttons öffnen eine E-Mail an `info@glusic.de` mit Betreff „Anfrage: <Paket>“) (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
   - `src/components/FaqSection.astro`: Natives `<details>`/`<summary>`-Akkordeon.
   - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert).
   - `src/components/Footer.astro`: Footer (schwebender WhatsApp-Button vorerst auskommentiert).
