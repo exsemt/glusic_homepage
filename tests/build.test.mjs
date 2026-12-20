@@ -140,3 +140,13 @@ test('reference screenshots are optimized images', () => {
     assert.match(img, /alt="[^"]*(XSatz|Malermeister)[^"]*"/);
   }
 });
+
+test('hero shows work samples with one high-priority image', () => {
+  const html = readDistFile('index.html');
+  const hero = html.slice(html.indexOf('class="hero'), html.indexOf('id="vorteile"'));
+  const imgs = hero.match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length >= 1, 'Hero must show at least one screenshot');
+  const priority = imgs.filter((img) => /fetchpriority="high"/.test(img) && /loading="eager"/.test(img));
+  assert.equal(priority.length, 1, 'Exactly one hero image is eager with high fetch priority');
+  for (const img of imgs) assert.doesNotMatch(img, /loading="lazy"/, 'Hero images must not be lazy');
+});
