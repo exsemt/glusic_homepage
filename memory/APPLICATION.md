@@ -9,7 +9,7 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
 - **Framework:** Astro 4 (`^4.16.18`), `output: 'static'`, `inlineStylesheets: 'always'`, `compressHTML: true`
 - **Sprache:** TypeScript (`^5.7.2`, `strict` via `astro/tsconfigs/strict`, Pfadalias `@/* -> src/*`)
 - **Node-Version:** `nodejs 24.18.0` (`.tool-versions` für `asdf`, Node `24` in CI)
-- **Styling:** Natives CSS (`src/styles/global.css`) mit CSS-Variablen („Clean Tech meets Handwerk“, `#0F172A`, `#1E3A8A`, `#2563EB`, `#25D366`, `#F8FAFC`) – kein externes CSS-/JS-Framework
+- **Styling:** Natives CSS (`src/styles/global.css`) mit semantischen CSS-Variablen im `:root`-Block (Rollen wie `--color-ink`, `--color-primary`, `--color-cta`). Palette A „Tiefblau & Orange“: `#0B1F3A` (dunkle Flächen), `#2563EB` (Links/Akzente/Logo), `#F97316` (nur Anfrage-Buttons, dunkle Schrift), `#F8FAFC` (helle Flächen), `#25D366` (WhatsApp). Kein externes CSS-/JS-Framework.
 - **Hosting & CI/CD:** GitHub Pages via `.github/workflows/deploy.yml` („CI & Deploy“): Job `test` (`actions/checkout@v7`, `actions/setup-node@v7` mit Node aus `.tool-versions`, `npm ci`, `npm test` = Typecheck, Build, Smoke-Tests in `tests/build.test.mjs`) bei Pull Requests, Push auf `master` und `workflow_dispatch`. Nur auf `master`: Upload des getesteten `dist/` (`actions/upload-pages-artifact@v5`) und Job `deploy` (`actions/deploy-pages@v5`, `concurrency: pages`). Custom Domain über `public/CNAME` (`www.glusic.de`).
 
 ## Aktuelle Seiten & Module

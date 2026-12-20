@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Farbpalette A „Tiefblau & Orange“ mit semantischen Farbvariablen
+- **Was:** Farbvariablen in `src/styles/global.css` von Farbtonnamen (`--color-slate-*`, `--color-blue-*`, `--color-white`) auf Rollen umgestellt (`--color-ink`, `--color-text*`, `--color-on-dark*`, `--color-surface*`, `--color-border`, `--color-primary*`, `--color-cta*`, `--color-on-cta`); hartkodierte Hex-Werte durch Variablen ersetzt. Palette A: Tiefblau `#0B1F3A` als dunkle Fläche, Blau `#2563EB` für Links/Akzente/Logo, **Orange `#F97316`** (Hover `#EA580C`) mit dunkler Schrift nur für Anfrage-Buttons (`.btn-primary`), „.de“ im Header heller (`#60A5FA`). Logo, Favicon und OG-Bild bleiben unverändert.
+- **Warum:** Buttons hatten dieselbe Farbe wie Logo und Links und fielen nicht auf; eine eigene CTA-Farbe lenkt den Blick auf die Anfrage. Farbwechsel sind künftig nur noch ein Variablenblock.
+- **Verifikation:** Kontrast aller Kernpaare nachgerechnet (alle ≥ 4,5:1, z. B. Button-Text auf Orange 5,9:1, „.de“ im Header 6,5:1 statt vorher ~3,8:1). `npm test` grün. Sichtprüfung im Preview-Server auf Desktop und Mobil (375 px).
+
 ## 2026-12-20 – Preise angepasst
 - **Was:** In `src/data/siteData.ts` *Setup & Build* von `800 € – 1.500 €` auf `500 € – 1.500 €` (einmalig) und *Care & Hosting (Standard)* von `300 € – 400 €` auf `300 € – 500 €` (pro Jahr) geändert. *Care & Hosting (Aktiv)* bleibt `ab 50 €` pro Monat.
 - **Warum:** Neue Preisspannen laut Vorgabe des Inhabers.
