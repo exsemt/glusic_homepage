@@ -4,6 +4,10 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Preise angepasst
+- **Was:** In `src/data/siteData.ts` *Setup & Build* von `800 € – 1.500 €` auf `500 € – 1.500 €` (einmalig) und *Care & Hosting (Standard)* von `300 € – 400 €` auf `300 € – 500 €` (pro Jahr) geändert. *Care & Hosting (Aktiv)* bleibt `ab 50 €` pro Monat.
+- **Warum:** Neue Preisspannen laut Vorgabe des Inhabers.
+- **Verifikation:** `npm test` grün; neue Preise in `dist/index.html` geprüft.
 ## 2026-12-20 – CI-Workflow: getestetes Build wird deployt
 - **Was:** `.github/workflows/deploy.yml` („CI & Deploy“) neu strukturiert: Job `test` (Checkout, Node aus `.tool-versions`, `npm ci`, `npm test`) läuft bei Pull Requests, Push auf `master` und `workflow_dispatch`; nur auf `master` lädt er das getestete `dist/` per `actions/upload-pages-artifact@v5` hoch. Job `deploy` (nur `master`, nach grünem `test`) veröffentlicht dieses Artefakt mit `actions/deploy-pages@v5`. `withastro/action` entfällt, `pages`/`id-token`-Rechte nur noch im Deploy-Job, `concurrency: pages` verhindert parallele Deploys.
 - **Warum:** Vorher wurde zweimal gebaut und ein anderes Build deployt als getestet; Node-Version jetzt identisch mit lokal.
