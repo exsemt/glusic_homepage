@@ -19,9 +19,9 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
   - `src/components/HeroSection.astro`: Haupt-Headline, Subline, 2 CTAs, Trust-Bar.
   - `src/components/BenefitsSection.astro`: 3 Vorteile mit Inline-SVGs.
   - `src/components/ReferencesSection.astro`: Referenzen (`xsatz.de`, `malermeister-andres-heidalin.de`).
-  - `src/components/PricingSection.astro`: 3 Pakete (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
+  - `src/components/PricingSection.astro`: 3 Pakete (empfohlenes mit Etikett und orangem Button, übrige mit `.btn-outline`; Buttons mit `data-package` → `#kontakt`) (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
   - `src/components/FaqSection.astro`: Natives `<details>`/`<summary>`-Akkordeon.
-  - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert).
+  - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert). Kleines Skript übernimmt das gewählte Paket (Hinweis + E-Mail-Betreff) und hebt die Karten kurz hervor.
   - `src/components/Footer.astro`: Footer (schwebender WhatsApp-Button vorerst auskommentiert).
 - `src/pages/impressum.astro`: Vollständiges Impressum (Vladimir Glusic, Brookdeich 248a, 21029 Hamburg, USt-IdNr. DE465193430).
 - `src/pages/datenschutz.astro`: DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail/WhatsApp, Google Analytics, Betroffenenrechte).

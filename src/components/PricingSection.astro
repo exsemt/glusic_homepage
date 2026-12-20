@@ -12,6 +12,7 @@ import { siteData } from '@/data/siteData';
     <div class="grid-3">
       {siteData.pricing.tiers.map((tier) => (
         <article class={`card ${tier.featured ? 'card-featured' : ''}`}>
+          {tier.featured && <span class="pricing-badge">Empfohlen</span>}
           <h3>{tier.name}</h3>
           <div class="price-value">{tier.price}</div>
           <div class="price-period">{tier.period}</div>
@@ -28,7 +29,13 @@ import { siteData } from '@/data/siteData';
             ))}
           </ul>
 
-          <a class="btn btn-primary" href="#kontakt">{tier.ctaLabel}</a>
+          <a
+            class={`btn ${tier.featured ? 'btn-primary' : 'btn-outline'}`}
+            href="#kontakt"
+            data-package={tier.name}
+          >
+            {tier.ctaLabel}
+          </a>
         </article>
       ))}
     </div>

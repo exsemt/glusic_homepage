@@ -47,3 +47,21 @@ test('impressum and datenschutz pages contain required legal details', () => {
   assert.match(datenschutz, /Vladimir Glusic/);
   assert.match(datenschutz, /GitHub Pages/);
 });
+
+test('pricing CTAs lead to the contact section and pass the selected package', () => {
+  const html = readDistFile('index.html');
+
+  assert.match(html, /<section[^>]*id="kontakt"/);
+  const packageLinks = html.match(/<a[^>]*data-package="[^"]+"[^>]*>/g) ?? [];
+  assert.equal(packageLinks.length, 3, 'Expected one CTA per pricing tier');
+  for (const link of packageLinks) {
+    assert.match(link, /href="#kontakt"/);
+  }
+  assert.equal(
+    packageLinks.filter((link) => /btn-primary/.test(link)).length,
+    1,
+    'Only the featured tier should use the orange primary button',
+  );
+  assert.match(html, /id="contact-package"/);
+  assert.match(html, /id="contact-email"/);
+});

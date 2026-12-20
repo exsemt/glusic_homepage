@@ -7,6 +7,7 @@ import { siteData } from '@/data/siteData';
     <div class="section-header">
       <h2 id="contact-heading">{siteData.contact.title}</h2>
       <p>{siteData.contact.subtitle}</p>
+      <p id="contact-package" class="contact-package" role="status" hidden></p>
     </div>
 
     <div class="grid-2">
@@ -34,7 +35,12 @@ import { siteData } from '@/data/siteData';
         <span class="contact-value">{siteData.contact.phoneDisplay}</span>
       </a>
 
-      <a class="card contact-card" href={`mailto:${siteData.contact.email}`}>
+      <a
+        id="contact-email"
+        class="card contact-card"
+        href={`mailto:${siteData.contact.email}`}
+        data-email={siteData.contact.email}
+      >
         <div class="icon-box" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -48,3 +54,31 @@ import { siteData } from '@/data/siteData';
     </div>
   </div>
 </section>
+
+<script>
+  const note = document.getElementById('contact-package');
+  const emailLink = document.getElementById('contact-email');
+  const contact = document.getElementById('kontakt');
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-package]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const pkg = link.dataset.package ?? '';
+
+      if (note) {
+        note.textContent = `Ihre Auswahl: ${pkg} – rufen Sie an oder schreiben Sie uns, wir melden uns zeitnah.`;
+        note.hidden = false;
+      }
+
+      if (emailLink?.dataset.email) {
+        const subject = encodeURIComponent(`Anfrage: ${pkg}`);
+        emailLink.href = `mailto:${emailLink.dataset.email}?subject=${subject}`;
+      }
+
+      if (contact) {
+        contact.classList.remove('is-highlighted');
+        void contact.offsetWidth;
+        contact.classList.add('is-highlighted');
+      }
+    });
+  });
+</script>

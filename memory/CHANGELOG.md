@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Fix: „Paket anfragen“ ohne sichtbare Reaktion & Preis-Rahmen verbessert
+- **Was:** Paket-Buttons in `PricingSection.astro` tragen `data-package`; ein kleines Skript in `ContactSection.astro` zeigt danach „Ihre Auswahl: <Paket>“ (`#contact-package`), setzt den E-Mail-Betreff auf „Anfrage: <Paket>“ und lässt die Kontaktkarten kurz orange aufleuchten (`.is-highlighted` bzw. `:target`, mit `prefers-reduced-motion`-Fallback). Nur das empfohlene Paket hat einen orangen Button, die anderen den neuen `.btn-outline` (blauer Rahmen). Empfohlenes Paket mit 2-px-Rahmen und Etikett „Empfohlen“. `scroll-padding-top: 88px` gegen den Sticky-Header. Neuer Smoke-Test für die Paket-Buttons.
+- **Warum:** Der Kontaktbereich steht am Seitenende; die Seite konnte kaum weiterscrollen, daher wirkte der Klick wirkungslos. Zudem ging die Paketauswahl verloren und alle drei Buttons waren gleich laut.
+- **Verifikation:** `npm test` grün (4 Tests). Im Preview-Server geklickt: Hinweis erscheint, Karten leuchten auf, `mailto:` enthält den Betreff.
+
 ## 2026-12-20 – Farbpalette A „Tiefblau & Orange“ mit semantischen Farbvariablen
 - **Was:** Farbvariablen in `src/styles/global.css` von Farbtonnamen (`--color-slate-*`, `--color-blue-*`, `--color-white`) auf Rollen umgestellt (`--color-ink`, `--color-text*`, `--color-on-dark*`, `--color-surface*`, `--color-border`, `--color-primary*`, `--color-cta*`, `--color-on-cta`); hartkodierte Hex-Werte durch Variablen ersetzt. Palette A: Tiefblau `#0B1F3A` als dunkle Fläche, Blau `#2563EB` für Links/Akzente/Logo, **Orange `#F97316`** (Hover `#EA580C`) mit dunkler Schrift nur für Anfrage-Buttons (`.btn-primary`), „.de“ im Header heller (`#60A5FA`). Logo, Favicon und OG-Bild bleiben unverändert.
 - **Warum:** Buttons hatten dieselbe Farbe wie Logo und Links und fielen nicht auf; eine eigene CTA-Farbe lenkt den Blick auf die Anfrage. Farbwechsel sind künftig nur noch ein Variablenblock.
