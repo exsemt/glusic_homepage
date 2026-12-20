@@ -159,3 +159,11 @@ test('process section lists three steps and is in the navigation', () => {
   assert.equal((section.match(/class="process-step/g) ?? []).length, 3);
   assert.match(html, /href="#ablauf"/);
 });
+
+test('reveal animation is progressive and respects reduced motion', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /\.js \.reveal/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.doesNotMatch(html, /(^|[^s] )\.reveal\s*\{[^}]*opacity:\s*0/, 'Hidden state must be scoped to .js');
+  assert.match(html, /classList\.add\(["']js["']\)/);
+});
