@@ -1,15 +1,23 @@
 :root {
-  --color-slate-900: #0f172a;
-  --color-slate-800: #1e293b;
-  --color-slate-600: #475569;
-  --color-slate-500: #64748b;
-  --color-slate-200: #e2e8f0;
-  --color-slate-100: #f1f5f9;
-  --color-slate-50: #f8fafc;
-  --color-white: #ffffff;
-  --color-blue-900: #1e3a8a;
-  --color-blue-600: #2563eb;
-  --color-blue-700: #1d4ed8;
+  /* Palette A „Tiefblau & Orange“ – Farben nur hier ändern */
+  --color-ink: #0b1f3a;
+  --color-ink-deep: #172554;
+  --color-text: #1e293b;
+  --color-text-muted: #475569;
+  --color-text-subtle: #64748b;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #cbd5e1;
+  --color-on-dark-subtle: #94a3b8;
+  --color-border: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-primary: #2563eb;
+  --color-primary-ink: #1e3a8a;
+  --color-primary-light: #60a5fa;
+  --color-primary-tint: #eff6ff;
+  --color-cta: #f97316;
+  --color-cta-hover: #ea580c;
+  --color-on-cta: #0b1f3a;
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1eb958;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, Helvetica, Arial, sans-serif;
@@ -34,8 +42,8 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  color: var(--color-slate-800);
-  background-color: var(--color-white);
+  color: var(--color-text);
+  background-color: var(--color-surface);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,7 +68,7 @@ a {
 }
 
 .section-alt {
-  background-color: var(--color-slate-50);
+  background-color: var(--color-surface-alt);
 }
 
 .section-header {
@@ -72,14 +80,14 @@ a {
   margin: 0 0 12px;
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   line-height: 1.2;
-  color: var(--color-slate-900);
+  color: var(--color-ink);
   letter-spacing: -0.02em;
 }
 
 .section-header p {
   margin: 0;
   font-size: 1.0625rem;
-  color: var(--color-slate-600);
+  color: var(--color-text-muted);
 }
 
 .btn {
@@ -101,22 +109,22 @@ a {
 a:focus-visible,
 summary:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-blue-600);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 .btn-primary {
-  background-color: var(--color-blue-600);
-  color: var(--color-white);
+  background-color: var(--color-cta);
+  color: var(--color-on-cta);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-blue-700);
+  background-color: var(--color-cta-hover);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-white);
+  color: var(--color-on-dark);
   border-color: rgba(255, 255, 255, 0.28);
 }
 
@@ -126,7 +134,7 @@ button:focus-visible {
 
 .btn-whatsapp {
   background-color: var(--color-whatsapp);
-  color: var(--color-slate-900);
+  color: var(--color-ink);
 }
 
 .btn-whatsapp:hover {
@@ -138,10 +146,10 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(15, 23, 42, 0.96);
+  background-color: rgba(11, 31, 58, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-white);
+  color: var(--color-on-dark);
 }
 
 .header-inner {
@@ -160,11 +168,11 @@ button:focus-visible {
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--color-white);
+  color: var(--color-on-dark);
 }
 
 .brand-dot {
-  color: var(--color-blue-600);
+  color: var(--color-primary-light);
 }
 
 .nav-desktop {
@@ -188,7 +196,7 @@ button:focus-visible {
 }
 
 .nav-links a:hover {
-  color: var(--color-white);
+  color: var(--color-on-dark);
 }
 
 .nav-toggle {
@@ -197,7 +205,7 @@ button:focus-visible {
   justify-content: center;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--color-white);
+  color: var(--color-on-dark);
   border-radius: 8px;
   padding: 8px;
   cursor: pointer;
@@ -239,8 +247,8 @@ button:focus-visible {
 
 /* Hero */
 .hero {
-  background: linear-gradient(180deg, var(--color-slate-900) 0%, #172554 100%);
-  color: var(--color-white);
+  background: linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-deep) 100%);
+  color: var(--color-on-dark);
   padding: 84px 0 72px;
 }
 
@@ -270,7 +278,7 @@ button:focus-visible {
 .hero-subline {
   margin: 0 0 32px;
   font-size: clamp(1.05rem, 2vw, 1.2rem);
-  color: #cbd5e1;
+  color: var(--color-on-dark-muted);
   max-width: 660px;
 }
 
@@ -288,7 +296,7 @@ button:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: #94a3b8;
+  color: var(--color-on-dark-subtle);
   font-size: 0.9rem;
 }
 
@@ -328,8 +336,8 @@ button:focus-visible {
 }
 
 .card {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 28px;
   display: flex;
@@ -337,7 +345,7 @@ button:focus-visible {
 }
 
 .card-featured {
-  border-color: var(--color-blue-600);
+  border-color: var(--color-primary);
   box-shadow: 0 12px 28px -12px rgba(37, 99, 235, 0.25);
 }
 
@@ -345,8 +353,8 @@ button:focus-visible {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background-color: #eff6ff;
-  color: var(--color-blue-600);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -356,12 +364,12 @@ button:focus-visible {
 .card h3 {
   margin: 0 0 10px;
   font-size: 1.2rem;
-  color: var(--color-slate-900);
+  color: var(--color-ink);
 }
 
 .card p {
   margin: 0;
-  color: var(--color-slate-600);
+  color: var(--color-text-muted);
 }
 
 .badge {
@@ -370,8 +378,8 @@ button:focus-visible {
   margin-bottom: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: #eff6ff;
-  color: var(--color-blue-900);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-ink);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -379,7 +387,7 @@ button:focus-visible {
 .ref-link {
   margin-top: 18px;
   font-weight: 600;
-  color: var(--color-blue-600);
+  color: var(--color-primary);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -394,13 +402,13 @@ button:focus-visible {
 .price-value {
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-slate-900);
+  color: var(--color-ink);
   margin: 8px 0 4px;
 }
 
 .price-period {
   font-size: 0.9rem;
-  color: var(--color-slate-500);
+  color: var(--color-text-subtle);
   margin-bottom: 16px;
 }
 
@@ -417,12 +425,12 @@ button:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: var(--color-slate-800);
+  color: var(--color-text);
   font-size: 0.95rem;
 }
 
 .feature-check {
-  color: var(--color-blue-600);
+  color: var(--color-primary);
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -435,8 +443,8 @@ button:focus-visible {
 }
 
 .faq-item {
-  background-color: var(--color-white);
-  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 18px 22px;
 }
@@ -444,7 +452,7 @@ button:focus-visible {
 .faq-item summary {
   cursor: pointer;
   font-weight: 600;
-  color: var(--color-slate-900);
+  color: var(--color-ink);
   list-style: none;
   display: flex;
   align-items: center;
@@ -458,7 +466,7 @@ button:focus-visible {
 
 .faq-item p {
   margin: 12px 0 0;
-  color: var(--color-slate-600);
+  color: var(--color-text-muted);
 }
 
 /* Contact */
@@ -468,20 +476,20 @@ button:focus-visible {
 }
 
 .contact-card:hover {
-  border-color: var(--color-blue-600);
+  border-color: var(--color-primary);
   transform: translateY(-2px);
 }
 
 .contact-value {
   margin-top: 8px;
   font-weight: 600;
-  color: var(--color-blue-600);
+  color: var(--color-primary);
 }
 
 /* Footer */
 .site-footer {
-  background-color: var(--color-slate-900);
-  color: #cbd5e1;
+  background-color: var(--color-ink);
+  color: var(--color-on-dark-muted);
   padding: 40px 0;
 }
 
@@ -503,12 +511,12 @@ button:focus-visible {
 
 .footer-links a {
   text-decoration: none;
-  color: #cbd5e1;
+  color: var(--color-on-dark-muted);
   font-size: 0.9rem;
 }
 
 .footer-links a:hover {
-  color: var(--color-white);
+  color: var(--color-on-dark);
   text-decoration: underline;
 }
 
@@ -518,7 +526,7 @@ button:focus-visible {
   right: 20px;
   bottom: 20px;
   z-index: 50;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.28);
 }
 
 /* Legal pages */
@@ -528,6 +536,6 @@ button:focus-visible {
 }
 
 .legal-page h1 {
-  color: var(--color-slate-900);
+  color: var(--color-ink);
   margin-top: 0;
 }
