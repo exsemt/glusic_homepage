@@ -127,3 +127,16 @@ test('self-hosted font is bundled', () => {
   assert.match(html, /@font-face\{[^}]*font-family:Plus Jakarta Sans Variable/);
   assert.match(html, /url\(\/_astro\/[^)]+\.woff2\)/);
 });
+
+test('reference screenshots are optimized images', () => {
+  const html = readDistFile('index.html');
+  const refs = html.slice(html.indexOf('id="referenzen"'), html.indexOf('id="preise"'));
+  const imgs = refs.match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length >= 2, 'Expected at least two reference screenshots');
+  for (const img of imgs) {
+    assert.match(img, /src="\/_astro\/[^"]+\.webp"/);
+    assert.match(img, /width="\d+"/);
+    assert.match(img, /height="\d+"/);
+    assert.match(img, /alt="[^"]*(XSatz|Malermeister)[^"]*"/);
+  }
+});

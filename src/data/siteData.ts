@@ -1,3 +1,9 @@
+import type { ImageMetadata } from 'astro';
+import xsatzDesktop from '@/assets/references/xsatz-desktop.webp';
+import xsatzMobile from '@/assets/references/xsatz-mobile.webp';
+import malermeisterDesktop from '@/assets/references/malermeister-desktop.webp';
+import malermeisterMobile from '@/assets/references/malermeister-mobile.webp';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -15,6 +21,8 @@ export interface ReferenceItem {
   url: string;
   badge: string;
   description: string;
+  imageDesktop: ImageMetadata;
+  imageMobile: ImageMetadata;
 }
 
 export interface PricingTier {
@@ -189,6 +197,8 @@ export const siteData: SiteConfig = {
         badge: 'SaaS & E-Invoicing',
         description:
           'Eigene SaaS-Plattform für E-Rechnungen (ZUGFeRD / XRechnung) – entwickelt mit hohen Ansprüchen an Datensicherheit, Skalierbarkeit und Codequalität.',
+        imageDesktop: xsatzDesktop,
+        imageMobile: xsatzMobile,
       },
       {
         name: 'Malermeister Andres Heidalin',
@@ -197,6 +207,8 @@ export const siteData: SiteConfig = {
         badge: 'Handwerk & Praxis',
         description:
           'Website für einen Malerbetrieb aus der Region: klare Leistungsübersicht, schnell auf dem Handy und ein direkter Draht zum Meister.',
+        imageDesktop: malermeisterDesktop,
+        imageMobile: malermeisterMobile,
       },
     ],
   },
