@@ -60,13 +60,20 @@ h3 {
   font-weight: 750;
   letter-spacing: -0.025em;
   color: var(--color-ink);
-  hyphens: auto;
   overflow-wrap: break-word;
 }
 
 p {
-  hyphens: auto;
   overflow-wrap: break-word;
+}
+
+/* Silbentrennung nur auf schmalen Bildschirmen, wo lange Wörter sonst überlaufen */
+@media (max-width: 600px) {
+  h1,
+  h2,
+  h3 {
+    hyphens: auto;
+  }
 }
 
 img {
@@ -410,8 +417,8 @@ button:focus-visible {
 .hero h1 {
   margin: 0 0 22px;
   font-size: clamp(2.5rem, 6vw, 4.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
   font-weight: 800;
   text-wrap: balance;
 }
