@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Preise angepasst
+- **Was:** In `src/data/siteData.ts` *Setup & Build* von `800 € – 1.500 €` auf `500 € – 1.500 €` (einmalig) und *Care & Hosting (Standard)* von `300 € – 400 €` auf `300 € – 500 €` (pro Jahr) geändert. *Care & Hosting (Aktiv)* bleibt `ab 50 €` pro Monat.
+- **Warum:** Neue Preisspannen laut Vorgabe des Inhabers.
+- **Verifikation:** `npm test` grün; neue Preise in `dist/index.html` geprüft.
+
 ## 2026-12-20 – Branch- & Memory-Regel vor Commits verankert
 - **Was:** Änderungen auf Feature-Branch `feat/b2b-landingpage` verschoben (`master` zurück auf `origin/master`), Pflichtregel „`memory/` immer vollständig vor jedem Commit aktualisieren + Feature-Branches nutzen“ in `AGENTS.md` und `memory/APPLICATION.md` ergänzt.
 - **Warum:** Saubere Trennung zwischen `master` (Produktion) und Feature-Branches sowie verlässliche Memory-Aktualisierung vor jedem Commit.
