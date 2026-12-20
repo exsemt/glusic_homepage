@@ -103,3 +103,10 @@ test('SEO basics: robots.txt, sitemap, structured data, icons, title length', ()
   const title = html.match(/<title>(.*?)<\/title>/)[1].replace(/&amp;/g, '&');
   assert.ok(title.length <= 60, `Title too long for Google (${title.length} chars)`);
 });
+
+test('legal pages are noindex, the start page is indexable', () => {
+  for (const page of ['impressum/index.html', 'datenschutz/index.html']) {
+    assert.match(readDistFile(page), /<meta name="robots" content="noindex, nofollow">/, `${page} must be noindex`);
+  }
+  assert.doesNotMatch(readDistFile('index.html'), /name="robots"[^>]*noindex/, 'Start page must stay indexable');
+});
