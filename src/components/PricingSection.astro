@@ -5,16 +5,17 @@ const mailtoFor = (packageName: string) =>
   `mailto:${siteData.contact.email}?subject=${encodeURIComponent(`Anfrage: ${packageName}`)}`;
 ---
 
-<section id="preise" class="section" aria-labelledby="pricing-heading">
+<section id="preise" class="section section-alt" aria-labelledby="pricing-heading">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Preise</span>
       <h2 id="pricing-heading">{siteData.pricing.title}</h2>
       <p>{siteData.pricing.subtitle}</p>
     </div>
 
-    <div class="grid-3">
+    <div class="pricing-grid">
       {siteData.pricing.tiers.map((tier) => (
-        <article class={`card ${tier.featured ? 'card-featured' : ''}`}>
+        <article class={`price-card reveal${tier.featured ? ' card-featured' : ''}`}>
           {tier.featured && <span class="pricing-badge">Empfohlen</span>}
           <h3>{tier.name}</h3>
           <div class="price-value">{tier.price}</div>
