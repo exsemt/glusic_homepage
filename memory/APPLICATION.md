@@ -14,7 +14,7 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
 
 ## Aktuelle Seiten & Module
 
-- `src/pages/index.astro`: B2B-One-Page-Website für Selbstständige, Freelancer, Kanzleien, Berater, lokale Dienstleister und Handwerksbetriebe.
+- `src/pages/index.astro`: B2B-Startseite (One-Page-Aufbau). Positionierung: „Ihre digitale Lösung aus einer Hand – vom Onepager bis zur individuellen Web-Anwendung“ für Selbstständige, Kanzleien, Beratungen und Handwerksbetriebe.
   - `src/components/Header.astro`: Sticky Navigation + Mobile-Menü, g-Monogramm als Inline-SVG vor dem Schriftzug „glusic.de“.
   - `src/components/HeroSection.astro`: Haupt-Headline, Subline, 2 CTAs, Trust-Bar.
   - `src/components/BenefitsSection.astro`: 3 Vorteile mit Inline-SVGs.

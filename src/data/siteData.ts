@@ -96,9 +96,9 @@ export interface SiteConfig {
 
 export const siteData: SiteConfig = {
   brand: 'glusic.de',
-  title: 'glusic.de – Schnelle One-Page-Websites für Unternehmen & Selbstständige',
+  title: 'Websites & Web-Lösungen für Selbstständige | glusic.de',
   description:
-    'Schlanke, mobile One-Page-Websites für Freelancer, Kanzleien, Steuerberater, Berater, lokale Dienstleister und Handwerksbetriebe – ohne CMS-Ballast.',
+    'Ihre digitale Lösung aus einer Hand: vom Onepager bis zur individuellen Web-Anwendung – für Selbstständige, Kanzleien, Beratungen und Handwerk.',
   siteUrl: 'https://www.glusic.de',
   locale: 'de_DE',
   analyticsId: 'G-17PJP7TB78',
@@ -109,7 +109,7 @@ export const siteData: SiteConfig = {
   favicon: '/favicon.svg',
   ogImage: {
     src: '/og-image.png',
-    alt: 'glusic.de – Schnelle One-Page-Websites für Selbstständige, Kanzleien & Betriebe',
+    alt: 'glusic.de – Ihre digitale Lösung aus einer Hand, vom Onepager bis zur Web-Anwendung',
     width: 1200,
     height: 630,
   },
@@ -121,10 +121,10 @@ export const siteData: SiteConfig = {
     { label: 'Kontakt', href: '#kontakt' },
   ],
   hero: {
-    eyebrow: 'Websites für Selbstständige, Kanzleien & Betriebe',
-    headline: 'Ihr Auftritt digital auf Augenhöhe.',
+    eyebrow: 'Für Selbstständige, Kanzleien, Beratungen & Handwerk',
+    headline: 'Ihre digitale Lösung aus einer Hand.',
     subline:
-      'Schnelle, mobile One-Page-Websites für Freelancer, Kanzleien, Steuerberater, Berater und Handwerksbetriebe – ohne unnötigen Ballast, optimiert für direkte Kundenanfragen per WhatsApp, Telefon und E-Mail.',
+      'Vom schnellen Onepager bis zur individuellen Web-Anwendung: Wir planen, bauen und betreuen, was Ihr Geschäft online braucht – modern, schnell geladen und so gestaltet, dass aus Besuchern Anfragen werden.',
     primaryCta: { label: 'Projekt anfragen', href: '#kontakt' },
     secondaryCta: { label: 'Preise ansehen', href: '#preise' },
     trustItems: [
@@ -134,34 +134,34 @@ export const siteData: SiteConfig = {
     ],
   },
   benefits: {
-    title: 'Warum eine schlanke One-Page-Website?',
+    title: 'Warum glusic.de?',
     subtitle:
-      'Gebaut für maximale Klarheit, schnelle Kontaktaufnahme und null Wartungsaufwand.',
+      'Klein starten, später mitwachsen – mit Technik, die Ihnen Arbeit abnimmt, statt neue zu machen.',
     items: [
       {
         icon: 'mobile',
-        title: 'Kompakt & Mobiloptimiert',
+        title: 'Schnell & mobil',
         description:
-          'Konzipiert für Kunden unterwegs, im Büro oder auf der Baustelle. Klare Struktur und Ladezeiten unter einer Sekunde auf jedem Gerät.',
+          'Ihre Seite lädt in unter einer Sekunde – im Büro genauso wie unterwegs oder auf der Baustelle. Das schätzen Ihre Kunden und auch Google.',
       },
       {
         icon: 'message',
-        title: 'Direkter Kundendraht',
+        title: 'Kurzer Weg zur Anfrage',
         description:
-          'Hürdenfreie Kontaktwege über WhatsApp-Direktchat, Click-to-Call und E-Mail – genau dort, wo Ihre Kunden anfragen möchten.',
+          'Anruf, E-Mail oder WhatsApp mit einem Klick: Ihre Kunden erreichen Sie genau in dem Moment, in dem sie sich entschieden haben.',
       },
       {
         icon: 'shield',
-        title: 'Verlässliche SaaS-Technik',
+        title: 'Sicher & wartungsarm',
         description:
-          'Moderne statische Webarchitektur ohne schwerfällige CMS-Plugins. Sicher vor Sicherheitslücken, Updates und Datenbank-Ausfällen.',
+          'Moderne Technik ohne anfällige Plugins und Datenbanken: weniger Angriffsfläche, keine Update-Sorgen – und Spielraum für mehr, wenn Ihr Geschäft wächst.',
       },
     ],
   },
   references: {
     title: 'Aus der Praxis',
     subtitle:
-      'Verbindung aus moderner SaaS-Softwareentwicklung und praxisnaher Kundenansprache.',
+      'Vom regionalen Handwerksbetrieb bis zur eigenen Software-Plattform.',
     items: [
       {
         name: 'XSatz',
@@ -169,7 +169,7 @@ export const siteData: SiteConfig = {
         url: 'https://www.xsatz.de',
         badge: 'SaaS & E-Invoicing',
         description:
-          'Eigene SaaS-Plattform für elektronische Rechnungen (ZUGFeRD / XRechnung). Belegt höchste Standards bei Datensicherheit, Skalierbarkeit und Codequalität.',
+          'Eigene SaaS-Plattform für E-Rechnungen (ZUGFeRD / XRechnung) – entwickelt mit hohen Ansprüchen an Datensicherheit, Skalierbarkeit und Codequalität.',
       },
       {
         name: 'Malermeister Andres Heidalin',
@@ -177,26 +177,26 @@ export const siteData: SiteConfig = {
         url: 'https://www.malermeister-andres-heidalin.de',
         badge: 'Handwerk & Praxis',
         description:
-          'Live-Praxisbeispiel aus dem regionalen Handwerk: klare Leistungsübersicht, schnelle mobile Ladezeit und direkte Kundenansprache.',
+          'Website für einen Malerbetrieb aus der Region: klare Leistungsübersicht, schnell auf dem Handy und ein direkter Draht zum Meister.',
       },
     ],
   },
   pricing: {
-    title: 'Transparente Pakete',
+    title: 'Transparente Preise',
     subtitle:
-      'Klare Konditionen ohne versteckte Agentur-Kosten oder laufende Plugin-Gebühren.',
+      'Klare Preisrahmen statt Überraschungen – ohne versteckte Kosten oder laufende Plugin-Gebühren.',
     tiers: [
       {
         name: 'Setup & Build',
         price: '500 € – 1.500 €',
         period: 'einmalig',
         description:
-          'Schlüsselfertige Umsetzung Ihrer neuen Website – von der Struktur bis zum Go-Live.',
+          'Ihre neue Website schlüsselfertig – vom Konzept bis zum Go-live. Größere Projekte und Web-Anwendungen kalkulieren wir individuell.',
         features: [
-          'Konzeption & responsive Umsetzung',
-          'Saubere SEO- & Social-Preview-Basis',
-          'WhatsApp-, Telefon- & E-Mail-Integration',
-          'Deployment & Custom-Domain-Setup',
+          'Konzept, Design & Umsetzung für alle Geräte',
+          'Suchmaschinen-Grundlagen & Link-Vorschau',
+          'Kontakt per Telefon, E-Mail oder WhatsApp',
+          'Veröffentlichung inkl. eigener Domain',
         ],
         ctaLabel: 'Unverbindlich anfragen',
       },
@@ -206,12 +206,12 @@ export const siteData: SiteConfig = {
         period: 'pro Jahr',
         featured: true,
         description:
-          'Rundum-sorglos-Betrieb inklusive flexiblem Jahreskontingent für Text- und Bildänderungen.',
+          'Rundum versorgt: Hosting, Sicherheit und ein festes Kontingent für Text- und Bildänderungen.',
         features: [
-          'High-Speed-Hosting, Domain & SSL',
-          'Automatische Backups & Monitoring',
+          'Schnelles Hosting, Domain & SSL',
+          'Automatische Backups & Überwachung',
           '4 Inhaltsänderungen pro Jahr inklusive',
-          'Änderungen verfallen nicht quartalsweise',
+          'Änderungen frei übers Jahr verteilbar',
         ],
         ctaLabel: 'Paket anfragen',
       },
@@ -220,12 +220,12 @@ export const siteData: SiteConfig = {
         price: 'ab 50 €',
         period: 'pro Monat',
         description:
-          'Für Kanzleien, Berater oder Betriebe mit regelmäßigem Aktualisierungsbedarf.',
+          'Für alle, die ihre Seite regelmäßig aktualisieren oder Schritt für Schritt ausbauen möchten.',
         features: [
-          'Alle Leistungen aus Standard inklusive',
+          'Alles aus Standard inklusive',
           'Regelmäßige Inhalts- & Angebotsupdates',
-          'Monatlich flexibel oder jährlich abrechenbar',
-          'Transparente Abrechnung bei Mehrbedarf',
+          'Monatlich oder jährlich abrechenbar',
+          'Mehraufwand transparent abgerechnet',
         ],
         ctaLabel: 'Beratung anfragen',
       },
@@ -236,26 +236,31 @@ export const siteData: SiteConfig = {
     subtitle: 'Kurz und klar beantwortet.',
     items: [
       {
+        question: 'Bauen Sie nur Onepager?',
+        answer:
+          'Nein. Viele Kunden starten mit einer kompakten Seite – wir bauen aber auch mehrseitige Websites und individuelle Web-Anwendungen. Erzählen Sie uns, was Sie vorhaben, und Sie erhalten eine ehrliche Einschätzung.',
+      },
+      {
         question: 'Was passiert, wenn ich mehr als 4 Änderungen im Jahr brauche?',
         answer:
-          'Zusätzliche Anpassungen werden transparent und fair nach tatsächlichem Zeitaufwand abgerechnet. Vor Arbeitsbeginn erhalten Sie eine klare Einschätzung.',
+          'Zusätzliche Anpassungen rechnen wir fair nach tatsächlichem Aufwand ab. Vorher erhalten Sie eine klare Einschätzung – ohne Überraschungen.',
       },
       {
         question: 'Verfallen ungenutzte Änderungen aus dem Jahreskontingent?',
         answer:
-          'Nein. Die 4 Inklusiv-Änderungen gelten flexibel über das gesamte Vertragsjahr hinweg und können einzeln oder gebündelt abgerufen werden.',
+          'Nein. Die 4 inklusiven Änderungen gelten für das ganze Vertragsjahr und können einzeln oder gebündelt abgerufen werden.',
       },
       {
         question: 'Muss ich mich um Server, Backups oder Updates kümmern?',
         answer:
-          'Nein. Durch die statische Architektur entstehen keine Plugin- oder Datenbank-Risiken. Hosting, Domain, SSL-Verschlüsselung und Backups sind vollständig abgedeckt.',
+          'Nein. Hosting, Domain, SSL-Verschlüsselung und Backups übernehmen wir. Und weil die Seite ohne Plugins und Datenbank auskommt, gibt es auch keine riskanten Updates.',
       },
     ],
   },
   contact: {
-    title: 'Unverbindlich ins Gespräch kommen',
+    title: 'Lassen Sie uns über Ihr Projekt sprechen',
     subtitle:
-      'Schreiben Sie kurz per E-Mail oder rufen Sie direkt an.',
+      'Rufen Sie an oder schreiben Sie eine kurze E-Mail – Sie erhalten eine ehrliche Einschätzung, ganz unverbindlich.',
     email: 'info@glusic.de',
     phoneDisplay: '+49 (0) 40 41 355 264',
     phoneHref: 'tel:+494041355264',
@@ -264,10 +269,10 @@ export const siteData: SiteConfig = {
     whatsappLabel: 'Per WhatsApp schreiben',
   },
   footer: {
-    note: 'Schnelle One-Page-Websites für Selbstständige, Kanzleien, Berater & Handwerksbetriebe.',
+    note: 'Websites und Web-Lösungen für Selbstständige, Kanzleien, Beratungen und Handwerksbetriebe.',
     links: [
-      { label: 'Impressum', href: '/impressum' },
-      { label: 'Datenschutz', href: '/datenschutz' },
+      { label: 'Impressum', href: '/impressum/' },
+      { label: 'Datenschutz', href: '/datenschutz/' },
     ],
   },
 };

@@ -284,6 +284,7 @@ button:focus-visible {
   font-size: clamp(2.1rem, 4.8vw, 3.25rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .hero-subline {

@@ -32,8 +32,8 @@ test('index.html contains SEO meta tags, contact details, and legal links', () =
   assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
   assert.match(html, /info@glusic\.de/);
   assert.match(html, /\+49 \(0\) 40 41 355 264/);
-  assert.match(html, /href="\/impressum"/);
-  assert.match(html, /href="\/datenschutz"/);
+  assert.match(html, /href="\/impressum\/"/);
+  assert.match(html, /href="\/datenschutz\/"/);
 });
 
 test('impressum and datenschutz pages contain required legal details', () => {
