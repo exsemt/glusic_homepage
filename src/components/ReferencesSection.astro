@@ -1,26 +1,39 @@
 ---
+import { Image } from 'astro:assets';
 import { siteData } from '@/data/siteData';
 ---
 
-<section id="referenzen" class="section section-alt" aria-labelledby="references-heading">
+<section id="referenzen" class="section" aria-labelledby="references-heading">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Referenzen</span>
       <h2 id="references-heading">{siteData.references.title}</h2>
       <p>{siteData.references.subtitle}</p>
     </div>
 
-    <div class="grid-2">
+    <div class="ref-grid">
       {siteData.references.items.map((ref) => (
-        <article class="card">
-          <span class="badge">{ref.badge}</span>
-          <h3>{ref.name}</h3>
-          <p>{ref.description}</p>
-          <a class="ref-link" href={ref.url} target="_blank" rel="noopener noreferrer">
-            <span>{ref.domain}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
-            </svg>
+        <article class="ref-card reveal">
+          <a class="ref-media" href={ref.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <Image
+              src={ref.imageDesktop}
+              alt={`Startseite von ${ref.name}`}
+              widths={[560, 840, 1120]}
+              sizes="(min-width: 960px) 560px, 100vw"
+              class="ref-shot"
+            />
           </a>
+          <div class="ref-body">
+            <span class="badge">{ref.badge}</span>
+            <h3>{ref.name}</h3>
+            <p>{ref.description}</p>
+            <a class="ref-link" href={ref.url} target="_blank" rel="noopener noreferrer">
+              <span>{ref.domain}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
         </article>
       ))}
     </div>

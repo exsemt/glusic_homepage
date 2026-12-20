@@ -110,3 +110,69 @@ test('legal pages are noindex, the start page is indexable', () => {
   }
   assert.doesNotMatch(readDistFile('index.html'), /name="robots"[^>]*noindex/, 'Start page must stay indexable');
 });
+
+test('palette C is applied to tokens, theme color and logos', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /--color-primary:\s*#0f766e/i);
+  assert.match(html, /name="theme-color" content="#10302b"/i);
+  for (const asset of ['logo.svg', 'favicon.svg']) {
+    const svg = readDistFile(asset);
+    assert.match(svg, /#0F766E/i, `${asset} must use petrol`);
+    assert.doesNotMatch(svg, /#2563EB/i, `${asset} must not use the old blue`);
+  }
+});
+
+test('self-hosted font is bundled', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /@font-face\{[^}]*font-family:Plus Jakarta Sans Variable/);
+  assert.match(html, /url\(\/_astro\/[^)]+\.woff2\)/);
+});
+
+test('reference screenshots are optimized images', () => {
+  const html = readDistFile('index.html');
+  const refs = html.slice(html.indexOf('id="referenzen"'), html.indexOf('id="preise"'));
+  const imgs = refs.match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length >= 2, 'Expected at least two reference screenshots');
+  for (const img of imgs) {
+    assert.match(img, /src="\/_astro\/[^"]+\.webp"/);
+    assert.match(img, /width="\d+"/);
+    assert.match(img, /height="\d+"/);
+    assert.match(img, /alt="[^"]*(XSatz|Malermeister)[^"]*"/);
+  }
+});
+
+test('hero shows work samples with one high-priority image', () => {
+  const html = readDistFile('index.html');
+  const hero = html.slice(html.indexOf('class="hero'), html.indexOf('id="vorteile"'));
+  const imgs = hero.match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length >= 1, 'Hero must show at least one screenshot');
+  const priority = imgs.filter((img) => /fetchpriority="high"/.test(img) && /loading="eager"/.test(img));
+  assert.equal(priority.length, 1, 'Exactly one hero image is eager with high fetch priority');
+  for (const img of imgs) assert.doesNotMatch(img, /loading="lazy"/, 'Hero images must not be lazy');
+});
+
+test('process section lists three steps and is in the navigation', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /<section id="ablauf"/);
+  assert.match(html, /So läuft's ab|So läuft&#39;s ab|So läuft’s ab/);
+  const section = html.slice(html.indexOf('id="ablauf"'), html.indexOf('id="referenzen"'));
+  assert.equal((section.match(/class="process-step/g) ?? []).length, 3);
+  assert.match(html, /href="#ablauf"/);
+});
+
+test('reveal animation is progressive and respects reduced motion', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /\.js \.reveal/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.doesNotMatch(html, /(^|[^s] )\.reveal\s*\{[^}]*opacity:\s*0/, 'Hidden state must be scoped to .js');
+  assert.match(html, /classList\.add\(["']js["']\)/);
+});
+
+test('final review fixes: aria, reduced motion, print', () => {
+  const html = readDistFile('index.html');
+  for (const div of html.match(/<div[^>]*aria-label=[^>]*>/g) ?? []) {
+    assert.match(div, /role="/, `aria-label needs a role: ${div}`);
+  }
+  assert.match(html, /@media \(prefers-reduced-motion: ?reduce\)\s*\{[^@]*\.faq-icon/, 'FAQ icon must not animate with reduced motion');
+  assert.match(html, /@media print\s*\{[^@]*\.js \.reveal\s*\{[^}]*opacity:\s*1/);
+});

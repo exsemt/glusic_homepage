@@ -1,7 +1,9 @@
 ---
 import { siteData } from '@/data/siteData';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/global.css';
 import CookieNotice from '@/components/CookieNotice.astro';
+import Reveal from '@/components/Reveal.astro';
 
 interface Props {
   title?: string;
@@ -27,6 +29,7 @@ const ogImageUrl = new URL(siteData.ogImage.src, siteData.siteUrl).toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
+    <Reveal />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={siteData.favicon} />

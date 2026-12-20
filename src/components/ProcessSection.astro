@@ -1,0 +1,23 @@
+---
+import { siteData } from '@/data/siteData';
+---
+
+<section id="ablauf" class="section section-alt" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Ablauf</span>
+      <h2 id="process-heading">{siteData.process.title}</h2>
+      <p>{siteData.process.subtitle}</p>
+    </div>
+
+    <ol class="process">
+      {siteData.process.steps.map((step, index) => (
+        <li class="process-step reveal">
+          <span class="process-number" aria-hidden="true">{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

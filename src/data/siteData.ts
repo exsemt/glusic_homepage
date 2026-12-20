@@ -1,3 +1,9 @@
+import type { ImageMetadata } from 'astro';
+import xsatzDesktop from '@/assets/references/xsatz-desktop.webp';
+import xsatzMobile from '@/assets/references/xsatz-mobile.webp';
+import malermeisterDesktop from '@/assets/references/malermeister-desktop.webp';
+import malermeisterMobile from '@/assets/references/malermeister-mobile.webp';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -15,6 +21,8 @@ export interface ReferenceItem {
   url: string;
   badge: string;
   description: string;
+  imageDesktop: ImageMetadata;
+  imageMobile: ImageMetadata;
 }
 
 export interface PricingTier {
@@ -66,6 +74,11 @@ export interface SiteConfig {
     title: string;
     subtitle: string;
     items: BenefitItem[];
+  };
+  process: {
+    title: string;
+    subtitle: string;
+    steps: { title: string; description: string }[];
   };
   references: {
     title: string;
@@ -124,7 +137,7 @@ export const siteData: SiteConfig = {
   favicon: '/favicon.svg',
   faviconPng: '/favicon-48.png',
   appleTouchIcon: '/apple-touch-icon.png',
-  themeColor: '#0b1f3a',
+  themeColor: '#10302b',
   sitemapPages: ['/'],
   ogImage: {
     src: '/og-image.png',
@@ -134,10 +147,10 @@ export const siteData: SiteConfig = {
   },
   navigation: [
     { label: 'Vorteile', href: '#vorteile' },
+    { label: 'Ablauf', href: '#ablauf' },
     { label: 'Referenzen', href: '#referenzen' },
     { label: 'Preise', href: '#preise' },
     { label: 'FAQ', href: '#faq' },
-    { label: 'Kontakt', href: '#kontakt' },
   ],
   hero: {
     eyebrow: 'Aus Hamburg – für Selbstständige & Betriebe in ganz Deutschland',
@@ -177,6 +190,27 @@ export const siteData: SiteConfig = {
       },
     ],
   },
+  process: {
+    title: 'So läuft’s ab',
+    subtitle: 'In drei Schritten zu Ihrer neuen Website – ohne Fachchinesisch und mit klaren Absprachen.',
+    steps: [
+      {
+        title: 'Kurzes Gespräch',
+        description:
+          'Sie erzählen, was Sie brauchen. Sie erhalten eine ehrliche Einschätzung und einen klaren Preisrahmen.',
+      },
+      {
+        title: 'Design & Umsetzung',
+        description:
+          'Wir gestalten und bauen Ihre Website und stimmen jeden Schritt mit Ihnen ab.',
+      },
+      {
+        title: 'Online & betreut',
+        description:
+          'Ihre Seite geht live – und auf Wunsch kümmern wir uns weiter um Hosting und Änderungen.',
+      },
+    ],
+  },
   references: {
     title: 'Aus der Praxis',
     subtitle:
@@ -189,6 +223,8 @@ export const siteData: SiteConfig = {
         badge: 'SaaS & E-Invoicing',
         description:
           'Eigene SaaS-Plattform für E-Rechnungen (ZUGFeRD / XRechnung) – entwickelt mit hohen Ansprüchen an Datensicherheit, Skalierbarkeit und Codequalität.',
+        imageDesktop: xsatzDesktop,
+        imageMobile: xsatzMobile,
       },
       {
         name: 'Malermeister Andres Heidalin',
@@ -197,6 +233,8 @@ export const siteData: SiteConfig = {
         badge: 'Handwerk & Praxis',
         description:
           'Website für einen Malerbetrieb aus der Region: klare Leistungsübersicht, schnell auf dem Handy und ein direkter Draht zum Meister.',
+        imageDesktop: malermeisterDesktop,
+        imageMobile: malermeisterMobile,
       },
     ],
   },

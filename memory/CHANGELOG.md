@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Redesign: hell und modern, Palette C „Petrol & Sand“
+- **Was:** Neue Palette C (Sand `#F7F3EC`, Petrol `#0F766E`, Bernstein `#F59E0B` für Anfrage-Buttons, dunkles Petrol `#10302B`), Logo, Favicons, Apple-Touch-Icon und OG-Bild umgefärbt, `themeColor` `#10302b`. Schrift Plus Jakarta Sans (variabel), selbst ausgeliefert über `@fontsource-variable/plus-jakarta-sans`. Heller Header mit Unschärfe; heller Hero mit echten Screenshots (XSatz im Laptop-Rahmen, Malermeister im Handy-Rahmen, `src/assets/references/*.webp` über `astro:assets`). Vorteile als Bento-Raster mit kleinen Illustrationen. Neue Sektion „So läuft’s ab“ (`ProcessSection.astro`, Texte in `siteData.process`, Navigation „Ablauf“ statt „Kontakt“). Referenzen als große Karten mit Screenshot; empfohlenes Paket als dunkle Karte; FAQ zweispaltig; Kontakt als dunkler Abschluss-Block; heller Footer. Sanftes Einblenden beim Scrollen (`Reveal.astro`, nur mit JS und ohne „Bewegung reduzieren“). Stylesheet komplett neu.
+- **Warum:** Inhaber fand das Design nicht aktuell; Palette C aus vier Vorschlägen gewählt. `src/env.d.ts` referenziert jetzt `astro/client`, damit der Typcheck in CI (ohne `.astro/`) Bildimporte kennt.
+- **Verifikation:** `npm test` grün (13 Tests, neu: Palette, Schrift, Referenz-Bilder, Hero-Bild-Priorität, Ablauf, Einblenden). Kontraste nachgerechnet (alle Text-/Button-Paare ≥ 4,5:1). Sichtprüfung im Browser bei 1366 px und 375 px, kein horizontales Scrollen.
+
 ## 2026-12-20 – Impressum & Datenschutz auf noindex
 - **Was:** `src/pages/impressum.astro` und `src/pages/datenschutz.astro` übergeben `noindex` an `BaseLayout` (→ `<meta name="robots" content="noindex, nofollow">`). Smoke-Test prüft noindex auf beiden Seiten und dass die Startseite indexierbar bleibt.
 - **Warum:** Inhaber möchte nicht, dass Name und Adresse aus Impressum/Datenschutz in den Google-Suchergebnissen erscheinen. Seiten bleiben öffentlich erreichbar und verlinkt (gesetzliche Pflicht).
