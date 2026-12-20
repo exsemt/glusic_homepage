@@ -24,8 +24,9 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
   - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert).
   - `src/components/Footer.astro`: Footer (schwebender WhatsApp-Button vorerst auskommentiert).
 - `src/pages/impressum.astro`: Vollständiges Impressum (Vladimir Glusic, Brookdeich 248a, 21029 Hamburg, USt-IdNr. DE465193430).
-- `src/pages/datenschutz.astro`: DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail/WhatsApp, Google Analytics, Betroffenenrechte).
-- `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags (`og:image` = `/og-image.png`, 1200×630), SVG-Favicon, Canonical-URL und Google Analytics (`G-17PJP7TB78`).
+- `src/pages/datenschutz.astro`: DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail, keine Cookies/Analyse/Drittinhalte, `localStorage` für den Hinweis, Betroffenenrechte).
+- `src/components/CookieNotice.astro`: Hinweis „nur technisch notwendige Funktionen“ mit OK-Button; Bestätigung im `localStorage` (`glusic-notice-ok`), Texte in `siteData.cookieNotice`.
+- `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags (`og:image` = `/og-image.png`, 1200×630), SVG-Favicon und Canonical-URL. **Kein Google Analytics, keine Cookies, keine Drittanbieter-Ressourcen** (per Smoke-Test abgesichert). Bindet `CookieNotice.astro` auf allen Seiten ein.
 - `src/data/siteData.ts`: Typisierte Single Source of Truth (`SiteConfig` / `siteData`).
 - `public/`: `CNAME` (`www.glusic.de`), `logo.svg` (Wortmarke mit g-Monogramm), `favicon.svg`, `og-image.png` (Link-Vorschau).
 - `assets-src/og-image.svg`: Quelle für `og-image.png` – nach Änderungen neu rendern: `rsvg-convert -w 1200 -h 630 assets-src/og-image.svg -o public/og-image.png`.

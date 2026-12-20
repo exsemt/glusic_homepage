@@ -1,0 +1,37 @@
+---
+import { siteData } from '@/data/siteData';
+
+const { text, linkLabel, linkHref, buttonLabel } = siteData.cookieNotice;
+---
+
+<div id="cookie-notice" class="cookie-notice" role="region" aria-label="Hinweis zu technisch notwendigen Funktionen" hidden>
+  <p>
+    {text} <a href={linkHref}>{linkLabel}</a>
+  </p>
+  <button id="cookie-notice-ok" class="btn btn-primary" type="button">{buttonLabel}</button>
+</div>
+
+<script>
+  const STORAGE_KEY = 'glusic-notice-ok';
+  const notice = document.getElementById('cookie-notice');
+  const okButton = document.getElementById('cookie-notice-ok');
+
+  let alreadyConfirmed = false;
+  try {
+    alreadyConfirmed = window.localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    alreadyConfirmed = false;
+  }
+
+  if (notice && okButton && !alreadyConfirmed) {
+    notice.hidden = false;
+    okButton.addEventListener('click', () => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        // Speicher nicht verfügbar (z. B. privater Modus): Hinweis nur für diesen Besuch schließen.
+      }
+      notice.hidden = true;
+    });
+  }
+</script>

@@ -38,7 +38,6 @@ export interface SiteConfig {
   description: string;
   siteUrl: string;
   locale: string;
-  analyticsId: string;
   logo: {
     src: string;
     alt: string;
@@ -88,6 +87,12 @@ export interface SiteConfig {
     whatsappHref: string;
     whatsappLabel: string;
   };
+  cookieNotice: {
+    text: string;
+    linkLabel: string;
+    linkHref: string;
+    buttonLabel: string;
+  };
   footer: {
     note: string;
     links: NavItem[];
@@ -96,12 +101,11 @@ export interface SiteConfig {
 
 export const siteData: SiteConfig = {
   brand: 'glusic.de',
-  title: 'Websites & Web-Lösungen für Selbstständige | glusic.de',
+  title: 'Websites & Web-Lösungen aus Hamburg | glusic.de',
   description:
-    'Ihre digitale Lösung aus einer Hand: vom Onepager bis zur individuellen Web-Anwendung – für Selbstständige, Kanzleien, Beratungen und Handwerk.',
+    'Websites aus Hamburg für ganz Deutschland: vom Onepager bis zur individuellen Web-Anwendung – für Selbstständige, Kanzleien, Beratungen und Handwerk.',
   siteUrl: 'https://www.glusic.de',
   locale: 'de_DE',
-  analyticsId: 'G-17PJP7TB78',
   logo: {
     src: '/logo.svg',
     alt: 'glusic.de Logo',
@@ -121,14 +125,14 @@ export const siteData: SiteConfig = {
     { label: 'Kontakt', href: '#kontakt' },
   ],
   hero: {
-    eyebrow: 'Für Selbstständige, Kanzleien, Beratungen & Handwerk',
+    eyebrow: 'Aus Hamburg – für Selbstständige & Betriebe in ganz Deutschland',
     headline: 'Ihre digitale Lösung aus einer Hand.',
     subline:
       'Vom schnellen Onepager bis zur individuellen Web-Anwendung: Wir planen, bauen und betreuen, was Ihr Geschäft online braucht – modern, schnell geladen und so gestaltet, dass aus Besuchern Anfragen werden.',
     primaryCta: { label: 'Projekt anfragen', href: '#kontakt' },
     secondaryCta: { label: 'Preise ansehen', href: '#preise' },
     trustItems: [
-      'Gehostet in DE / EU',
+      'Aus Hamburg, deutschlandweit für Sie da',
       'Ladezeit unter 1 Sekunde',
       'Inkl. SSL & laufender Pflege',
     ],
@@ -268,8 +272,14 @@ export const siteData: SiteConfig = {
     whatsappHref: '',
     whatsappLabel: 'Per WhatsApp schreiben',
   },
+  cookieNotice: {
+    text: 'Diese Website verwendet nur technisch notwendige Funktionen, um Ihnen die Seite optimal bereitzustellen – keine Tracking- oder Werbe-Cookies.',
+    linkLabel: 'Mehr erfahren',
+    linkHref: '/datenschutz/',
+    buttonLabel: 'OK',
+  },
   footer: {
-    note: 'Websites und Web-Lösungen für Selbstständige, Kanzleien, Beratungen und Handwerksbetriebe.',
+    note: 'Websites und Web-Lösungen aus Hamburg – für Selbstständige, Kanzleien, Beratungen und Handwerksbetriebe in ganz Deutschland.',
     links: [
       { label: 'Impressum', href: '/impressum/' },
       { label: 'Datenschutz', href: '/datenschutz/' },

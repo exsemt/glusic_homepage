@@ -1,6 +1,6 @@
 # Plan: SEO-Optimierung für Google (und KI-Suchen)
 
-**Status:** Teilweise umgesetzt (2026-12-20): Schritte 3 (Titel/Beschreibung, noch ohne Ort), 4 (Texte) und 5 (interne Links) erledigt. Rest wartet auf Freigabe und die offenen Entscheidungen.
+**Status:** Teilweise umgesetzt (2026-12-20): Schritte 3 (Titel/Beschreibung inkl. Ort), 4 (Texte) und 5 (interne Links) erledigt; Google Analytics entfernt. Entschieden: Ort = „Hamburg und deutschlandweit“. Rest (robots.txt, Sitemap, JSON-LD, Favicons) wartet auf Freigabe.
 
 ## Ziel
 glusic.de soll bei Suchen wie „Website erstellen lassen Hamburg“, „Webdesign für Handwerker“ oder „Website für Kanzlei“ gefunden werden und in den Suchergebnissen ansprechend aussehen.

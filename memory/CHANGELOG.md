@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Google Analytics entfernt, Hinweis-Banner, „Hamburg & deutschlandweit“
+- **Was:** Google Analytics / Google Tag Manager komplett entfernt (`BaseLayout.astro`, `analyticsId` aus `siteData.ts`). Neuer Hinweis `src/components/CookieNotice.astro` (Texte in `siteData.cookieNotice`): schlichte Karte unten mit Text, Link zur Datenschutzerklärung und OK-Button, ohne Fremdanbieter; nach „OK“ merkt sich der Browser das im `localStorage` (`glusic-notice-ok`). Datenschutzerklärung Abschnitt 5 neu: keine Cookies, keine Analyse-/Tracking-Dienste, keine Drittinhalte, `localStorage`-Eintrag erklärt. Ort ergänzt: Titel „Websites & Web-Lösungen aus Hamburg | glusic.de“, Beschreibung, Hero-Eyebrow, Footer; Vertrauenspunkt „Gehostet in DE / EU“ (unzutreffend, Hosting = GitHub Pages, USA) ersetzt durch „Aus Hamburg, deutschlandweit für Sie da“. Neuer Smoke-Test: keine Analytics, keine externen Skripte/Styles/Bilder, Hinweis auf allen Seiten.
+- **Warum:** Inhaber möchte kein Google Analytics; Hinweis wie auf malermeister-andres-heidalin.de; lokale Auffindbarkeit („Hamburg und deutschlandweit“).
+- **Verifikation:** `npm test` grün (5 Tests). Im Preview-Server: nach Laden keine Cookies, keine externen Requests; Hinweis erscheint, „OK“ blendet ihn aus und er bleibt nach Neuladen weg.
+
 ## 2026-12-20 – Texte überarbeitet: „Ihre digitale Lösung aus einer Hand“
 - **Was:** Alle Texte in `src/data/siteData.ts` neu formuliert und breiter positioniert („vom Onepager bis zur individuellen Web-Anwendung“) statt nur „One-Page-Websites“: Titel (57 Zeichen, vorher 79), Meta-Beschreibung, Hero (neue Headline „Ihre digitale Lösung aus einer Hand.“), Vorteile, Referenzen, Preise, FAQ (neue Frage „Bauen Sie nur Onepager?“), Kontakt und Footer. Text im Vorschaubild (`assets-src/og-image.svg` → `public/og-image.png`) angepasst. Footer-Links auf `/impressum/` und `/datenschutz/` (passend zur Canonical-URL, keine Weiterleitung mehr). Hero-Headline mit `text-wrap: balance`. Smoke-Test auf die neuen Links angepasst.
 - **Warum:** Der Inhaber bietet mehr als Onepager an; die Texte sollen ansprechender klingen und Suchbegriffe natürlicher enthalten (Teil des SEO-Plans `memory/plans/seo.md`, Schritte 3–5).
