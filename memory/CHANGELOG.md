@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Impressum & Datenschutz auf noindex
+- **Was:** `src/pages/impressum.astro` und `src/pages/datenschutz.astro` übergeben `noindex` an `BaseLayout` (→ `<meta name="robots" content="noindex, nofollow">`). Smoke-Test prüft noindex auf beiden Seiten und dass die Startseite indexierbar bleibt.
+- **Warum:** Inhaber möchte nicht, dass Name und Adresse aus Impressum/Datenschutz in den Google-Suchergebnissen erscheinen. Seiten bleiben öffentlich erreichbar und verlinkt (gesetzliche Pflicht).
+- **Verifikation:** `npm test` grün (7 Tests).
+
 ## 2026-12-20 – Impressum & Datenschutz aus der Sitemap entfernt
 - **Was:** `siteData.sitemapPages` enthält nur noch `/`; Smoke-Test prüft, dass `impressum` und `datenschutz` nicht in `sitemap.xml` stehen.
 - **Warum:** Wunsch des Inhabers – die Sitemap soll nur die eigentliche Angebotsseite an Google melden.
