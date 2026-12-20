@@ -3,7 +3,7 @@
 **Status:** Freigegeben (2026-12-20) – Inhaber: „Ja, mach das.“
 
 ## Absicht
-Die Seite ist das Schaufenster von glusic.de. Sie soll beim ersten Blick zeigen, dass hier moderne, schnelle Websites entstehen, und Besucher zur Anfrage bringen. Inhalte, Preise, Farben (Palette A) und Technik sind fertig – es geht um die Optik.
+Die Seite ist das Schaufenster von glusic.de. Sie soll beim ersten Blick zeigen, dass hier moderne, schnelle Websites entstehen, und Besucher zur Anfrage bringen. Inhalte, Preise und Technik sind fertig – es geht um die Optik; dabei wird auch die Farbpalette modernisiert (Palette C, siehe unten).
 
 ## Warum die Seite heute nicht aktuell wirkt
 - Keine Bilder der eigenen Arbeiten, nur Text und kleine Icons.

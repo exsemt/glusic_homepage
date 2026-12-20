@@ -242,8 +242,16 @@ button:focus-visible {
   }
   .btn,
   .ref-card,
-  .contact-card {
+  .contact-card,
+  .faq-icon {
     transition: none;
+  }
+}
+
+@media print {
+  .js .reveal {
+    opacity: 1;
+    translate: none;
   }
 }
 

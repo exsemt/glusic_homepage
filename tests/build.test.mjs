@@ -167,3 +167,12 @@ test('reveal animation is progressive and respects reduced motion', () => {
   assert.doesNotMatch(html, /(^|[^s] )\.reveal\s*\{[^}]*opacity:\s*0/, 'Hidden state must be scoped to .js');
   assert.match(html, /classList\.add\(["']js["']\)/);
 });
+
+test('final review fixes: aria, reduced motion, print', () => {
+  const html = readDistFile('index.html');
+  for (const div of html.match(/<div[^>]*aria-label=[^>]*>/g) ?? []) {
+    assert.match(div, /role="/, `aria-label needs a role: ${div}`);
+  }
+  assert.match(html, /@media \(prefers-reduced-motion: ?reduce\)\s*\{[^@]*\.faq-icon/, 'FAQ icon must not animate with reduced motion');
+  assert.match(html, /@media print\s*\{[^@]*\.js \.reveal\s*\{[^}]*opacity:\s*1/);
+});
