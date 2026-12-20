@@ -43,6 +43,10 @@ export interface SiteConfig {
     alt: string;
   };
   favicon: string;
+  faviconPng: string;
+  appleTouchIcon: string;
+  themeColor: string;
+  sitemapPages: string[];
   ogImage: {
     src: string;
     alt: string;
@@ -84,6 +88,13 @@ export interface SiteConfig {
     email: string;
     phoneDisplay: string;
     phoneHref: string;
+    address: {
+      street: string;
+      postalCode: string;
+      city: string;
+      country: string;
+    };
+    areaServed: string[];
     whatsappHref: string;
     whatsappLabel: string;
   };
@@ -111,6 +122,10 @@ export const siteData: SiteConfig = {
     alt: 'glusic.de Logo',
   },
   favicon: '/favicon.svg',
+  faviconPng: '/favicon-48.png',
+  appleTouchIcon: '/apple-touch-icon.png',
+  themeColor: '#0b1f3a',
+  sitemapPages: ['/', '/impressum/', '/datenschutz/'],
   ogImage: {
     src: '/og-image.png',
     alt: 'glusic.de – Ihre digitale Lösung aus einer Hand, vom Onepager bis zur Web-Anwendung',
@@ -268,6 +283,13 @@ export const siteData: SiteConfig = {
     email: 'info@glusic.de',
     phoneDisplay: '+49 (0) 40 41 355 264',
     phoneHref: 'tel:+494041355264',
+    address: {
+      street: 'Brookdeich 248a',
+      postalCode: '21029',
+      city: 'Hamburg',
+      country: 'DE',
+    },
+    areaServed: ['Hamburg', 'Deutschland'],
     // WhatsApp vorübergehend deaktiviert bis eigene Nummer hinterlegt ist
     whatsappHref: '',
     whatsappLabel: 'Per WhatsApp schreiben',

@@ -8,9 +8,10 @@ import PricingSection from '@/components/PricingSection.astro';
 import FaqSection from '@/components/FaqSection.astro';
 import ContactSection from '@/components/ContactSection.astro';
 import Footer from '@/components/Footer.astro';
+import { businessJsonLd, faqJsonLd } from '@/lib/structuredData';
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={[businessJsonLd(), faqJsonLd()]}>
   <Header />
   <main>
     <HeroSection />
