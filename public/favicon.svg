@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="glusic.de">
-  <rect width="40" height="40" rx="10" fill="#2563EB"/>
+  <rect width="40" height="40" rx="10" fill="#0F766E"/>
   <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round">
     <circle cx="19" cy="17.5" r="7"/>
     <path d="M26 13v12.5a7.5 7.5 0 0 1-13.2 4.8"/>

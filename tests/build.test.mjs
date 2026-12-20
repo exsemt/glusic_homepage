@@ -110,3 +110,20 @@ test('legal pages are noindex, the start page is indexable', () => {
   }
   assert.doesNotMatch(readDistFile('index.html'), /name="robots"[^>]*noindex/, 'Start page must stay indexable');
 });
+
+test('palette C is applied to tokens, theme color and logos', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /--color-primary:\s*#0f766e/i);
+  assert.match(html, /name="theme-color" content="#10302b"/i);
+  for (const asset of ['logo.svg', 'favicon.svg']) {
+    const svg = readDistFile(asset);
+    assert.match(svg, /#0F766E/i, `${asset} must use petrol`);
+    assert.doesNotMatch(svg, /#2563EB/i, `${asset} must not use the old blue`);
+  }
+});
+
+test('self-hosted font is bundled', () => {
+  const html = readDistFile('index.html');
+  assert.match(html, /@font-face\{[^}]*font-family:Plus Jakarta Sans Variable/);
+  assert.match(html, /url\(\/_astro\/[^)]+\.woff2\)/);
+});

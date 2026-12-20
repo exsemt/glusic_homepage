@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="1200" height="12" fill="#2563EB"/>
+  <rect width="1200" height="630" fill="#F7F3EC"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#0F766E"/>
   <g transform="translate(120 170) scale(4)">
-    <rect width="40" height="40" rx="10" fill="#2563EB"/>
+    <rect width="40" height="40" rx="10" fill="#0F766E"/>
     <g fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round">
       <circle cx="19" cy="17.5" r="7"/>
       <path d="M26 13v12.5a7.5 7.5 0 0 1-13.2 4.8"/>
     </g>
   </g>
-  <text x="330" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="120" font-weight="700" letter-spacing="-3" fill="#0F172A">glusic<tspan fill="#2563EB">.de</tspan></text>
-  <text x="120" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#475569">Ihre digitale Lösung aus einer Hand –</text>
-  <text x="120" y="510" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#475569">vom Onepager bis zur Web-Anwendung</text>
+  <text x="330" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="120" font-weight="700" letter-spacing="-3" fill="#10302B">glusic<tspan fill="#0F766E">.de</tspan></text>
+  <text x="120" y="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#4B5B57">Ihre digitale Lösung aus einer Hand –</text>
+  <text x="120" y="510" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" fill="#4B5B57">vom Onepager bis zur Web-Anwendung</text>
 </svg>

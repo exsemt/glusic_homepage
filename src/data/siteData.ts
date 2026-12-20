@@ -124,7 +124,7 @@ export const siteData: SiteConfig = {
   favicon: '/favicon.svg',
   faviconPng: '/favicon-48.png',
   appleTouchIcon: '/apple-touch-icon.png',
-  themeColor: '#0b1f3a',
+  themeColor: '#10302b',
   sitemapPages: ['/'],
   ogImage: {
     src: '/og-image.png',
