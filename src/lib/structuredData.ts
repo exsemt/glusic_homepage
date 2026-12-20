@@ -11,6 +11,7 @@ function parsePriceRange(price: string): { min: number; max?: number } {
 const unitCodeForPeriod: Record<string, string | undefined> = {
   'pro Jahr': 'ANN',
   'pro Monat': 'MON',
+  'im Monat': 'MON',
 };
 
 export function businessJsonLd() {

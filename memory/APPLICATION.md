@@ -20,12 +20,13 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
   - `src/components/BenefitsSection.astro`: 3 Vorteile als Bento-Raster mit kleinen Illustrationen.
   - `src/components/ProcessSection.astro`: „So läuft’s ab“ in drei Schritten (`#ablauf`, Texte in `siteData.process`).
   - `src/components/ReferencesSection.astro`: Referenzen (`xsatz.de`, `malermeister-andres-heidalin.de`) als Karten mit Screenshot (Bilder in `src/assets/references/`, in `siteData` als `imageDesktop`/`imageMobile`).
-  - `src/components/PricingSection.astro`: 3 Pakete (empfohlenes mit Etikett und orangem Button, übrige mit `.btn-outline`; Buttons öffnen eine E-Mail an `info@glusic.de` mit Betreff „Anfrage: <Paket>“) (*Setup & Build*, *Care & Hosting Standard*, *Care & Hosting Aktiv*).
+  - `src/components/PricingSection.astro`: 3 Pakete (empfohlenes mit Etikett und orangem Button, übrige mit `.btn-outline`; Buttons öffnen eine E-Mail an `info@glusic.de` mit Betreff „Anfrage: <Paket>“) (*Erstellung Ihrer Website* ab 500 € mit durchgestrichenem „ab 1.000 €“ und „−50 %“, *Hosting & Pflege (Standard)* ab 300 €/Jahr, *Pflege (Aktiv)* ab 50 €/Monat).
   - `src/components/FaqSection.astro`: Natives `<details>`/`<summary>`-Akkordeon.
   - `src/components/ContactSection.astro`: Direkte Kontakt-Karten (Telefon, E-Mail; WhatsApp vorerst auskommentiert).
   - `src/components/Footer.astro`: Footer (schwebender WhatsApp-Button vorerst auskommentiert).
 - `src/pages/impressum.astro` (noindex): Vollständiges Impressum (Vladimir Glusic, Brookdeich 248a, 21029 Hamburg, USt-IdNr. DE465193430).
 - `src/pages/datenschutz.astro` (noindex): DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail, keine Cookies/Analyse/Drittinhalte, `localStorage` für den Hinweis, Betroffenenrechte).
+- `src/components/LegalPage.astro`: gemeinsames Layout für Impressum und Datenschutz (Kopfbereich, `.legal-facts`, `.legal-section`, `noindex`).
 - `src/components/Reveal.astro`: Inline-Skript im `<head>`, setzt `.js` und blendet `.reveal`-Elemente beim Scrollen ein (aus bei „Bewegung reduzieren“ oder ohne IntersectionObserver).
 - `src/components/CookieNotice.astro`: Hinweis „nur technisch notwendige Funktionen“ mit OK-Button; Bestätigung im `localStorage` (`glusic-notice-ok`), Texte in `siteData.cookieNotice`.
 - `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags (`og:image` = `/og-image.png`, 1200×630), SVG-Favicon und Canonical-URL. **Kein Google Analytics, keine Cookies, keine Drittanbieter-Ressourcen** (per Smoke-Test abgesichert). Bindet `CookieNotice.astro` auf allen Seiten ein.

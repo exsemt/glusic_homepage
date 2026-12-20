@@ -151,82 +151,80 @@ export const siteData: SiteConfig = {
   },
   navigation: [
     { label: 'Vorteile', href: '#vorteile' },
-    { label: 'Ablauf', href: '#ablauf' },
-    { label: 'Referenzen', href: '#referenzen' },
+    { label: 'Beispiele', href: '#referenzen' },
     { label: 'Preise', href: '#preise' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Fragen', href: '#faq' },
+    { label: 'Kontakt', href: '#kontakt' },
   ],
   hero: {
-    eyebrow: 'Aus Hamburg – für Selbstständige & Betriebe in ganz Deutschland',
-    headline: 'Ihre digitale Lösung aus einer Hand.',
+    eyebrow: 'Aus Hamburg – für Betriebe in der Region und ganz Deutschland',
+    headline: 'Ihr Handwerk steht für Qualität. Ihre Website sollte das sofort zeigen.',
     subline:
-      'Vom schnellen Onepager bis zur individuellen Web-Anwendung: Wir planen, bauen und betreuen, was Ihr Geschäft online braucht – modern, schnell geladen und so gestaltet, dass aus Besuchern Anfragen werden.',
-    primaryCta: { label: 'Projekt anfragen', href: '#kontakt' },
+      'Wir bauen übersichtliche Websites für Betriebe aus der Region. Ihre Kunden sehen auf einen Blick, was Sie anbieten – und können Ihnen mit einem Klick schreiben oder direkt anrufen. So kommen neue Aufträge ganz unkompliziert bei Ihnen an.',
+    primaryCta: { label: 'Projekt besprechen', href: '#kontakt' },
     secondaryCta: { label: 'Preise ansehen', href: '#preise' },
     trustItems: [
-      'Aus Hamburg, deutschlandweit für Sie da',
-      'Ladezeit unter 1 Sekunde',
-      'Inkl. SSL & laufender Pflege',
+      'Sicher und zuverlässig betreut',
+      'Funktioniert gut auf dem Handy',
+      'Wir kümmern uns um alles',
     ],
   },
   benefits: {
-    title: 'Warum glusic.de?',
-    subtitle:
-      'Klein starten, später mitwachsen – mit Technik, die Ihnen Arbeit abnimmt, statt neue zu machen.',
+    title: 'Warum eine solche Website?',
+    subtitle: 'Damit Kunden Sie finden, Ihnen vertrauen und sich direkt melden.',
     items: [
       {
         icon: 'mobile',
-        title: 'Schnell & mobil',
+        title: 'Gut lesbar – besonders auf dem Handy',
         description:
-          'Ihre Seite lädt in unter einer Sekunde – im Büro genauso wie unterwegs oder auf der Baustelle. Das schätzen Ihre Kunden und auch Google.',
+          'Die meisten Menschen suchen heute unterwegs nach einem Betrieb. Unsere Seiten öffnen sich sofort und zeigen alles Wichtige ohne langes Suchen oder Zoomen.',
       },
       {
         icon: 'message',
-        title: 'Kurzer Weg zur Anfrage',
+        title: 'Kunden melden sich direkt bei Ihnen',
         description:
-          'Anruf, E-Mail oder WhatsApp mit einem Klick: Ihre Kunden erreichen Sie genau in dem Moment, in dem sie sich entschieden haben.',
+          'Ob per Anruf, WhatsApp oder kurzem Formular: Wer eine Frage oder einen Auftrag hat, findet den Weg zu Ihnen in wenigen Sekunden.',
       },
       {
         icon: 'shield',
-        title: 'Sicher & wartungsarm',
+        title: 'Sorglos und zuverlässig',
         description:
-          'Moderne Technik ohne anfällige Plugins und Datenbanken: weniger Angriffsfläche, keine Update-Sorgen – und Spielraum für mehr, wenn Ihr Geschäft wächst.',
+          'Sie müssen sich weder um Technik noch um Updates kümmern. Wir halten Ihre Seite sicher, aktuell und jederzeit erreichbar – Sie konzentrieren sich auf Ihre Arbeit.',
       },
     ],
   },
   process: {
-    title: 'So läuft’s ab',
-    subtitle: 'In drei Schritten zu Ihrer neuen Website – ohne Fachchinesisch und mit klaren Absprachen.',
+    title: 'So läuft die Zusammenarbeit ab',
+    subtitle: 'In drei einfachen Schritten zu Ihrer neuen Website.',
     steps: [
       {
         title: 'Kurzes Gespräch',
         description:
-          'Sie erzählen, was Sie brauchen. Sie erhalten eine ehrliche Einschätzung und einen klaren Preisrahmen.',
+          'Sie erzählen uns, was Ihr Betrieb macht und welche Aufträge Sie sich wünschen. Das geht ganz entspannt am Telefon oder per E-Mail.',
       },
       {
-        title: 'Design & Umsetzung',
+        title: 'Wir bauen Ihre Seite',
         description:
-          'Wir gestalten und bauen Ihre Website und stimmen jeden Schritt mit Ihnen ab.',
+          'Wir schreiben klare Texte und gestalten eine saubere Übersicht für Ihre Leistungen. Sie schauen in Ruhe drüber und geben uns Rückmeldung.',
       },
       {
-        title: 'Online & betreut',
+        title: 'Ihre Seite geht online',
         description:
-          'Ihre Seite geht live – und auf Wunsch kümmern wir uns weiter um Hosting und Änderungen.',
+          'Sobald alles passt, schalten wir die Website frei. Ab diesem Tag können neue Kunden Sie direkt finden und kontaktieren.',
       },
     ],
   },
   references: {
-    title: 'Aus der Praxis',
-    subtitle:
-      'Vom regionalen Handwerksbetrieb bis zur eigenen Software-Plattform.',
+    title: 'Beispiele aus der Praxis',
+    subtitle: 'Vom Handwerksbetrieb bis zum eigenen Programm.',
     items: [
       {
         name: 'XSatz',
         domain: 'xsatz.de',
         url: 'https://www.xsatz.de',
-        badge: 'SaaS & E-Invoicing',
+        badge: 'Software für Rechnungen',
         description:
-          'Eigene SaaS-Plattform für E-Rechnungen (ZUGFeRD / XRechnung) – entwickelt mit hohen Ansprüchen an Datensicherheit, Skalierbarkeit und Codequalität.',
+          'Unser eigenes Programm für digitale Rechnungen. Es zeigt, dass wir zuverlässige und sichere Software für Unternehmen bauen.',
         imageDesktop: xsatzDesktop,
         imageMobile: xsatzMobile,
       },
@@ -234,61 +232,57 @@ export const siteData: SiteConfig = {
         name: 'Malermeister Andres Heidalin',
         domain: 'malermeister-andres-heidalin.de',
         url: 'https://www.malermeister-andres-heidalin.de',
-        badge: 'Handwerk & Praxis',
+        badge: 'Handwerk',
         description:
-          'Website für einen Malerbetrieb aus der Region: klare Leistungsübersicht, schnell auf dem Handy und ein direkter Draht zum Meister.',
+          'Ein echtes Beispiel aus dem Handwerk: klar aufgebaut, sympathisch und darauf ausgelegt, dass neue Kunden schnell den Kontakt finden.',
         imageDesktop: malermeisterDesktop,
         imageMobile: malermeisterMobile,
       },
     ],
   },
   pricing: {
-    title: 'Transparente Preise',
-    subtitle:
-      'Klare Preisrahmen statt Überraschungen – ohne versteckte Kosten oder laufende Plugin-Gebühren.',
+    title: 'Preise & Pakete',
+    subtitle: 'Klare Preise ohne versteckte Kosten.',
     tiers: [
       {
-        name: 'Setup & Build',
+        name: 'Erstellung Ihrer Website',
         price: 'ab 500 €',
         originalPrice: 'ab 1.000 €',
         discountLabel: '−50 %',
         period: 'einmalig',
-        description:
-          'Ihre neue Website schlüsselfertig – vom Konzept bis zum Go-live. Größere Projekte und Web-Anwendungen kalkulieren wir individuell.',
+        description: 'Einmal zahlen, fertig nutzbar.',
         features: [
-          'Konzept, Design & Umsetzung für alle Geräte',
-          'Suchmaschinen-Grundlagen & Link-Vorschau',
-          'Kontakt per Telefon, E-Mail oder WhatsApp',
-          'Veröffentlichung inkl. eigener Domain',
+          'Persönliche Besprechung',
+          'Verständliche Texte',
+          'Klares Design für Handy und Computer',
+          'Anbindung von WhatsApp, Telefon und Kontaktformular',
         ],
-        ctaLabel: 'Unverbindlich anfragen',
+        ctaLabel: 'Projekt besprechen',
       },
       {
-        name: 'Care & Hosting (Standard)',
+        name: 'Hosting & Pflege (Standard)',
         price: 'ab 300 €',
         period: 'pro Jahr',
         featured: true,
-        description:
-          'Rundum versorgt: Hosting, Sicherheit und ein festes Kontingent für Text- und Bildänderungen.',
+        description: 'Ihre Seite bleibt sicher, erreichbar und aktuell.',
         features: [
-          'Schnelles Hosting, Domain & SSL',
-          'Automatische Backups & Überwachung',
-          '4 Inhaltsänderungen pro Jahr inklusive',
-          'Änderungen frei übers Jahr verteilbar',
+          'Ihre Internetadresse (Domain)',
+          'Sicherer Speicherplatz',
+          'Regelmäßige Sicherungen',
+          'Bis zu 4 Text- oder Bildänderungen pro Jahr, flexibel über 12 Monate nutzbar',
         ],
         ctaLabel: 'Paket anfragen',
       },
       {
-        name: 'Care & Hosting (Aktiv)',
+        name: 'Pflege (Aktiv)',
         price: 'ab 50 €',
-        period: 'pro Monat',
+        period: 'im Monat',
         description:
-          'Für alle, die ihre Seite regelmäßig aktualisieren oder Schritt für Schritt ausbauen möchten.',
+          'Für Betriebe, die häufiger neue Bilder, Aktionen oder Informationen zeigen möchten.',
         features: [
           'Alles aus Standard inklusive',
-          'Regelmäßige Inhalts- & Angebotsupdates',
-          'Monatlich oder jährlich abrechenbar',
-          'Mehraufwand transparent abgerechnet',
+          'Häufiger neue Bilder, Aktionen und Infos',
+          'Monatlich kündbar',
         ],
         ctaLabel: 'Beratung anfragen',
       },
@@ -299,31 +293,31 @@ export const siteData: SiteConfig = {
     subtitle: 'Kurz und klar beantwortet.',
     items: [
       {
-        question: 'Bauen Sie nur Onepager?',
+        question: 'Muss ich die Texte selbst schreiben?',
         answer:
-          'Nein. Viele Kunden starten mit einer kompakten Seite – wir bauen aber auch mehrseitige Websites und individuelle Web-Anwendungen. Erzählen Sie uns, was Sie vorhaben, und Sie erhalten eine ehrliche Einschätzung.',
+          'Nein. Im kurzen Gespräch klären wir alles Wichtige, und wir formulieren die Texte verständlich für Sie aus.',
       },
       {
         question: 'Was passiert, wenn ich mehr als 4 Änderungen im Jahr brauche?',
         answer:
-          'Zusätzliche Anpassungen rechnen wir fair nach tatsächlichem Aufwand ab. Vorher erhalten Sie eine klare Einschätzung – ohne Überraschungen.',
+          'Kein Problem. Zusätzliche Änderungen sprechen wir vorher ab und rechnen sie fair nach Aufwand ab.',
       },
       {
-        question: 'Verfallen ungenutzte Änderungen aus dem Jahreskontingent?',
+        question: 'Verfallen ungenutzte Änderungen?',
         answer:
-          'Nein. Die 4 inklusiven Änderungen gelten für das ganze Vertragsjahr und können einzeln oder gebündelt abgerufen werden.',
+          'Nein. Sie können Ihre 4 Änderungen über das ganze Jahr hinweg frei nutzen – einzeln oder gesammelt.',
       },
       {
-        question: 'Muss ich mich um Server, Backups oder Updates kümmern?',
+        question: 'Muss ich mich um die Technik kümmern?',
         answer:
-          'Nein. Hosting, Domain, SSL-Verschlüsselung und Backups übernehmen wir. Und weil die Seite ohne Plugins und Datenbank auskommt, gibt es auch keine riskanten Updates.',
+          'Nein. Wir übernehmen die laufende Betreuung, damit Ihre Seite dauerhaft sicher und erreichbar bleibt.',
       },
     ],
   },
   contact: {
-    title: 'Lassen Sie uns über Ihr Projekt sprechen',
+    title: 'Lassen Sie uns kurz sprechen',
     subtitle:
-      'Rufen Sie an oder schreiben Sie eine kurze E-Mail – Sie erhalten eine ehrliche Einschätzung, ganz unverbindlich.',
+      'Sie möchten eine einfache Website für Ihren Betrieb oder haben eine Frage? Rufen Sie uns an oder schreiben Sie uns eine E-Mail. Wir melden uns zeitnah persönlich bei Ihnen.',
     email: 'info@glusic.de',
     phoneDisplay: '+49 (0) 40 41 355 264',
     phoneHref: 'tel:+494041355264',

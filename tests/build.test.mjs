@@ -151,13 +151,12 @@ test('hero shows work samples with one high-priority image', () => {
   for (const img of imgs) assert.doesNotMatch(img, /loading="lazy"/, 'Hero images must not be lazy');
 });
 
-test('process section lists three steps and is in the navigation', () => {
+test('process section lists three steps', () => {
   const html = readDistFile('index.html');
   assert.match(html, /<section id="ablauf"/);
-  assert.match(html, /So läuft's ab|So läuft&#39;s ab|So läuft’s ab/);
+  assert.match(html, /So läuft die Zusammenarbeit ab/);
   const section = html.slice(html.indexOf('id="ablauf"'), html.indexOf('id="referenzen"'));
   assert.equal((section.match(/class="process-step/g) ?? []).length, 3);
-  assert.match(html, /href="#ablauf"/);
 });
 
 test('reveal animation is progressive and respects reduced motion', () => {
