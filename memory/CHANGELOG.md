@@ -4,6 +4,16 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Google Analytics entfernt, Hinweis-Banner, „Hamburg & deutschlandweit“
+- **Was:** Google Analytics / Google Tag Manager komplett entfernt (`BaseLayout.astro`, `analyticsId` aus `siteData.ts`). Neuer Hinweis `src/components/CookieNotice.astro` (Texte in `siteData.cookieNotice`): schlichte Karte unten mit Text, Link zur Datenschutzerklärung und OK-Button, ohne Fremdanbieter; nach „OK“ merkt sich der Browser das im `localStorage` (`glusic-notice-ok`). Datenschutzerklärung Abschnitt 5 neu: keine Cookies, keine Analyse-/Tracking-Dienste, keine Drittinhalte, `localStorage`-Eintrag erklärt. Ort ergänzt: Titel „Websites & Web-Lösungen aus Hamburg | glusic.de“, Beschreibung, Hero-Eyebrow, Footer; Vertrauenspunkt „Gehostet in DE / EU“ (unzutreffend, Hosting = GitHub Pages, USA) ersetzt durch „Aus Hamburg, deutschlandweit für Sie da“. Neuer Smoke-Test: keine Analytics, keine externen Skripte/Styles/Bilder, Hinweis auf allen Seiten.
+- **Warum:** Inhaber möchte kein Google Analytics; Hinweis wie auf malermeister-andres-heidalin.de; lokale Auffindbarkeit („Hamburg und deutschlandweit“).
+- **Verifikation:** `npm test` grün (5 Tests). Im Preview-Server: nach Laden keine Cookies, keine externen Requests; Hinweis erscheint, „OK“ blendet ihn aus und er bleibt nach Neuladen weg.
+
+## 2026-12-20 – Texte überarbeitet: „Ihre digitale Lösung aus einer Hand“
+- **Was:** Alle Texte in `src/data/siteData.ts` neu formuliert und breiter positioniert („vom Onepager bis zur individuellen Web-Anwendung“) statt nur „One-Page-Websites“: Titel (57 Zeichen, vorher 79), Meta-Beschreibung, Hero (neue Headline „Ihre digitale Lösung aus einer Hand.“), Vorteile, Referenzen, Preise, FAQ (neue Frage „Bauen Sie nur Onepager?“), Kontakt und Footer. Text im Vorschaubild (`assets-src/og-image.svg` → `public/og-image.png`) angepasst. Footer-Links auf `/impressum/` und `/datenschutz/` (passend zur Canonical-URL, keine Weiterleitung mehr). Hero-Headline mit `text-wrap: balance`. Smoke-Test auf die neuen Links angepasst.
+- **Warum:** Der Inhaber bietet mehr als Onepager an; die Texte sollen ansprechender klingen und Suchbegriffe natürlicher enthalten (Teil des SEO-Plans `memory/plans/seo.md`, Schritte 3–5).
+- **Verifikation:** `npm test` grün (4 Tests). Sichtprüfung im Preview-Server.
+
 ## 2026-12-20 – Fix: Paket-Buttons öffnen direkt eine E-Mail & Preis-Rahmen verbessert
 - **Was:** Die drei Buttons in `PricingSection.astro` („Unverbindlich anfragen“, „Paket anfragen“, „Beratung anfragen“) verlinken jetzt auf `mailto:info@glusic.de?subject=Anfrage: <Paket>` statt auf `#kontakt`. Nur das empfohlene Paket hat einen orangen Button, die anderen den neuen `.btn-outline` (blauer Rahmen). Empfohlenes Paket mit 2-px-Rahmen und Etikett „Empfohlen“. `scroll-padding-top: 88px` gegen den Sticky-Header. Smoke-Test prüft die drei `mailto:`-Links und den einen orangen Button.
 - **Warum:** Der Kontaktbereich steht am Seitenende; ein Klick auf `#kontakt` scrollte kaum und wirkte kaputt. Gewünscht ist, dass die Buttons wie die E-Mail-Karte direkt eine E-Mail öffnen – mit dem gewählten Paket im Betreff.

@@ -32,8 +32,8 @@ test('index.html contains SEO meta tags, contact details, and legal links', () =
   assert.match(html, /<link rel="icon" type="image\/svg\+xml" href="\/favicon\.svg">/);
   assert.match(html, /info@glusic\.de/);
   assert.match(html, /\+49 \(0\) 40 41 355 264/);
-  assert.match(html, /href="\/impressum"/);
-  assert.match(html, /href="\/datenschutz"/);
+  assert.match(html, /href="\/impressum\/"/);
+  assert.match(html, /href="\/datenschutz\/"/);
 });
 
 test('impressum and datenschutz pages contain required legal details', () => {
@@ -62,4 +62,15 @@ test('pricing CTAs open an email with the package in the subject', () => {
     1,
     'Only the featured tier should use the orange primary button',
   );
+});
+
+test('no third-party scripts, analytics, or external resources are loaded', () => {
+  for (const page of ['index.html', 'impressum/index.html', 'datenschutz/index.html']) {
+    const html = readDistFile(page);
+    assert.doesNotMatch(html, /googletagmanager|google-analytics|gtag\(/, `${page} must not load Google Analytics`);
+    const externalSrc = html.match(/<(script|link|img|iframe)[^>]+(src|href)="https?:\/\/(?!www\.glusic\.de)[^"]+"/g) ?? [];
+    const externalAssets = externalSrc.filter((tag) => !/rel="canonical"/.test(tag));
+    assert.deepEqual(externalAssets, [], `${page} must not load external resources`);
+    assert.match(html, /id="cookie-notice"/, `${page} must contain the notice`);
+  }
 });
