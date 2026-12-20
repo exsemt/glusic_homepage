@@ -29,7 +29,7 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
 - `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags (`og:image` = `/og-image.png`, 1200×630), SVG-Favicon und Canonical-URL. **Kein Google Analytics, keine Cookies, keine Drittanbieter-Ressourcen** (per Smoke-Test abgesichert). Bindet `CookieNotice.astro` auf allen Seiten ein.
 - `src/data/siteData.ts`: Typisierte Single Source of Truth (`SiteConfig` / `siteData`), inkl. Adresse, Einzugsgebiet und Sitemap-Seitenliste.
 - `src/lib/structuredData.ts`: JSON-LD (`ProfessionalService` mit Angeboten, `FAQPage`) aus `siteData`; Startseite übergibt es per `jsonLd`-Prop an `BaseLayout`.
-- `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`: erzeugen `robots.txt` und `sitemap.xml` beim Build (neue Seiten in `siteData.sitemapPages` eintragen!).
+- `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`: erzeugen `robots.txt` und `sitemap.xml` beim Build (neue Seiten in `siteData.sitemapPages` eintragen; Impressum und Datenschutz bewusst nicht enthalten).
 - `public/`: `CNAME` (`www.glusic.de`), `logo.svg` (Wortmarke mit g-Monogramm), `favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`, `og-image.png` (Link-Vorschau).
 - `assets-src/og-image.svg`: Quelle für `og-image.png` – nach Änderungen neu rendern: `rsvg-convert -w 1200 -h 630 assets-src/og-image.svg -o public/og-image.png`.
 
