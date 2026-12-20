@@ -80,9 +80,8 @@ test('SEO basics: robots.txt, sitemap, structured data, icons, title length', ()
   assert.match(robots, /Sitemap: https:\/\/www\.glusic\.de\/sitemap\.xml/);
 
   const sitemap = readDistFile('sitemap.xml');
-  for (const url of ['https://www.glusic.de/', 'https://www.glusic.de/impressum/', 'https://www.glusic.de/datenschutz/']) {
-    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Sitemap must list ${url}`);
-  }
+  assert.ok(sitemap.includes('<loc>https://www.glusic.de/</loc>'), 'Sitemap must list the start page');
+  assert.doesNotMatch(sitemap, /impressum|datenschutz/, 'Legal pages must not be in the sitemap');
 
   const html = readDistFile('index.html');
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));

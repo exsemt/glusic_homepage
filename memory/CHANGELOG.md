@@ -4,6 +4,11 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 
 ---
 
+## 2026-12-20 – Impressum & Datenschutz aus der Sitemap entfernt
+- **Was:** `siteData.sitemapPages` enthält nur noch `/`; Smoke-Test prüft, dass `impressum` und `datenschutz` nicht in `sitemap.xml` stehen.
+- **Warum:** Wunsch des Inhabers – die Sitemap soll nur die eigentliche Angebotsseite an Google melden.
+- **Verifikation:** `npm test` grün; `dist/sitemap.xml` geprüft.
+
 ## 2026-12-20 – SEO-Grundlagen: robots.txt, Sitemap, strukturierte Daten, Favicons
 - **Was:** `src/pages/robots.txt.ts` und `src/pages/sitemap.xml.ts` (Astro-Endpunkte, keine neue Abhängigkeit; Seitenliste `siteData.sitemapPages`). `src/lib/structuredData.ts` erzeugt JSON-LD aus `siteData`: `ProfessionalService` (Adresse Hamburg, Telefon, E-Mail, `areaServed` Hamburg + Deutschland, `OfferCatalog` mit den drei Paketen; Preise werden aus den Preis-Strings gelesen) und `FAQPage`; eingebunden auf der Startseite über die neue `jsonLd`-Prop von `BaseLayout.astro`. Neue Felder in `siteData`: `contact.address`, `contact.areaServed`, `faviconPng`, `appleTouchIcon`, `themeColor`, `sitemapPages`. `public/favicon-48.png` und `public/apple-touch-icon.png` (180×180, ohne Rundung) aus `favicon.svg` gerendert. `og:site_name` und `theme-color` ergänzt. Neuer Smoke-Test für robots.txt, Sitemap, JSON-LD, Icons und Titellänge (≤ 60 Zeichen).
 - **Warum:** SEO-Plan `memory/plans/seo.md` – Google soll Seite, Firma, Ort, Preise und FAQ verstehen; Favicon in Suchergebnissen und auf iOS.

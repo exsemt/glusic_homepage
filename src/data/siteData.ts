@@ -125,7 +125,7 @@ export const siteData: SiteConfig = {
   faviconPng: '/favicon-48.png',
   appleTouchIcon: '/apple-touch-icon.png',
   themeColor: '#0b1f3a',
-  sitemapPages: ['/', '/impressum/', '/datenschutz/'],
+  sitemapPages: ['/'],
   ogImage: {
     src: '/og-image.png',
     alt: 'glusic.de – Ihre digitale Lösung aus einer Hand, vom Onepager bis zur Web-Anwendung',
