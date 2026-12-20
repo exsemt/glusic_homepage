@@ -9,6 +9,10 @@ Chronologisches Protokoll aller umgesetzten Änderungen (neueste Einträge oben)
 - **Warum:** Buttons hatten dieselbe Farbe wie Logo und Links und fielen nicht auf; eine eigene CTA-Farbe lenkt den Blick auf die Anfrage. Farbwechsel sind künftig nur noch ein Variablenblock.
 - **Verifikation:** Kontrast aller Kernpaare nachgerechnet (alle ≥ 4,5:1, z. B. Button-Text auf Orange 5,9:1, „.de“ im Header 6,5:1 statt vorher ~3,8:1). `npm test` grün. Sichtprüfung im Preview-Server auf Desktop und Mobil (375 px).
 
+## 2026-12-20 – Preise angepasst
+- **Was:** In `src/data/siteData.ts` *Setup & Build* von `800 € – 1.500 €` auf `500 € – 1.500 €` (einmalig) und *Care & Hosting (Standard)* von `300 € – 400 €` auf `300 € – 500 €` (pro Jahr) geändert. *Care & Hosting (Aktiv)* bleibt `ab 50 €` pro Monat.
+- **Warum:** Neue Preisspannen laut Vorgabe des Inhabers.
+- **Verifikation:** `npm test` grün; neue Preise in `dist/index.html` geprüft.
 ## 2026-12-20 – CI-Workflow: getestetes Build wird deployt
 - **Was:** `.github/workflows/deploy.yml` („CI & Deploy“) neu strukturiert: Job `test` (Checkout, Node aus `.tool-versions`, `npm ci`, `npm test`) läuft bei Pull Requests, Push auf `master` und `workflow_dispatch`; nur auf `master` lädt er das getestete `dist/` per `actions/upload-pages-artifact@v5` hoch. Job `deploy` (nur `master`, nach grünem `test`) veröffentlicht dieses Artefakt mit `actions/deploy-pages@v5`. `withastro/action` entfällt, `pages`/`id-token`-Rechte nur noch im Deploy-Job, `concurrency: pages` verhindert parallele Deploys.
 - **Warum:** Vorher wurde zweimal gebaut und ein anderes Build deployt als getestet; Node-Version jetzt identisch mit lokal.

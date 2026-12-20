@@ -188,7 +188,7 @@ export const siteData: SiteConfig = {
     tiers: [
       {
         name: 'Setup & Build',
-        price: '800 € – 1.500 €',
+        price: '500 € – 1.500 €',
         period: 'einmalig',
         description:
           'Schlüsselfertige Umsetzung Ihrer neuen Website – von der Struktur bis zum Go-Live.',
@@ -202,7 +202,7 @@ export const siteData: SiteConfig = {
       },
       {
         name: 'Care & Hosting (Standard)',
-        price: '300 € – 400 €',
+        price: '300 € – 500 €',
         period: 'pro Jahr',
         featured: true,
         description:
