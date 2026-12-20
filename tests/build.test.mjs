@@ -48,20 +48,18 @@ test('impressum and datenschutz pages contain required legal details', () => {
   assert.match(datenschutz, /GitHub Pages/);
 });
 
-test('pricing CTAs lead to the contact section and pass the selected package', () => {
+test('pricing CTAs open an email with the package in the subject', () => {
   const html = readDistFile('index.html');
 
-  assert.match(html, /<section[^>]*id="kontakt"/);
-  const packageLinks = html.match(/<a[^>]*data-package="[^"]+"[^>]*>/g) ?? [];
-  assert.equal(packageLinks.length, 3, 'Expected one CTA per pricing tier');
-  for (const link of packageLinks) {
-    assert.match(link, /href="#kontakt"/);
+  const pricing = html.slice(html.indexOf('id="preise"'), html.indexOf('id="faq"'));
+  const ctas = pricing.match(/<a[^>]*class="btn[^"]*"[^>]*>/g) ?? [];
+  assert.equal(ctas.length, 3, 'Expected one CTA per pricing tier');
+  for (const cta of ctas) {
+    assert.match(cta, /href="mailto:info@glusic\.de\?subject=Anfrage%3A%20[^"]+"/);
   }
   assert.equal(
-    packageLinks.filter((link) => /btn-primary/.test(link)).length,
+    ctas.filter((cta) => /btn-primary/.test(cta)).length,
     1,
     'Only the featured tier should use the orange primary button',
   );
-  assert.match(html, /id="contact-package"/);
-  assert.match(html, /id="contact-email"/);
 });

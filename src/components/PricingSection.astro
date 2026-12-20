@@ -1,5 +1,8 @@
 ---
 import { siteData } from '@/data/siteData';
+
+const mailtoFor = (packageName: string) =>
+  `mailto:${siteData.contact.email}?subject=${encodeURIComponent(`Anfrage: ${packageName}`)}`;
 ---
 
 <section id="preise" class="section" aria-labelledby="pricing-heading">
@@ -31,8 +34,7 @@ import { siteData } from '@/data/siteData';
 
           <a
             class={`btn ${tier.featured ? 'btn-primary' : 'btn-outline'}`}
-            href="#kontakt"
-            data-package={tier.name}
+            href={mailtoFor(tier.name)}
           >
             {tier.ctaLabel}
           </a>
