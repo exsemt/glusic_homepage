@@ -74,3 +74,33 @@ test('no third-party scripts, analytics, or external resources are loaded', () =
     assert.match(html, /id="cookie-notice"/, `${page} must contain the notice`);
   }
 });
+
+test('SEO basics: robots.txt, sitemap, structured data, icons, title length', () => {
+  const robots = readDistFile('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/www\.glusic\.de\/sitemap\.xml/);
+
+  const sitemap = readDistFile('sitemap.xml');
+  for (const url of ['https://www.glusic.de/', 'https://www.glusic.de/impressum/', 'https://www.glusic.de/datenschutz/']) {
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Sitemap must list ${url}`);
+  }
+
+  const html = readDistFile('index.html');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+  const business = blocks.find((b) => b['@type'] === 'ProfessionalService');
+  const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+  assert.ok(business, 'Expected ProfessionalService JSON-LD');
+  assert.equal(business.address.addressLocality, 'Hamburg');
+  assert.equal(business.hasOfferCatalog.itemListElement.length, 3);
+  for (const offer of business.hasOfferCatalog.itemListElement) {
+    assert.ok(offer.priceSpecification.minPrice > 0, `${offer.name} needs a parsed price`);
+  }
+  assert.ok(faq && faq.mainEntity.length >= 3, 'Expected FAQPage JSON-LD');
+
+  for (const asset of ['favicon-48.png', 'apple-touch-icon.png']) {
+    assert.ok(fs.existsSync(path.join(distDir, asset)), `Expected dist/${asset} to exist`);
+  }
+  assert.match(html, /property="og:site_name"/);
+
+  const title = html.match(/<title>(.*?)<\/title>/)[1].replace(/&amp;/g, '&');
+  assert.ok(title.length <= 60, `Title too long for Google (${title.length} chars)`);
+});

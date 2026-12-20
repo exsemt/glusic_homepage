@@ -27,10 +27,12 @@ Kurzer Überblick über den aktuellen Stand von `glusic_homepage` (`https://www.
 - `src/pages/datenschutz.astro`: DSGVO-Datenschutzerklärung (Verantwortlicher, GitHub Pages Hosting, Kontakt via Telefon/E-Mail, keine Cookies/Analyse/Drittinhalte, `localStorage` für den Hinweis, Betroffenenrechte).
 - `src/components/CookieNotice.astro`: Hinweis „nur technisch notwendige Funktionen“ mit OK-Button; Bestätigung im `localStorage` (`glusic-notice-ok`), Texte in `siteData.cookieNotice`.
 - `src/layouts/BaseLayout.astro`: HTML5-Grundgerüst mit SEO-, OpenGraph-/X-Tags (`og:image` = `/og-image.png`, 1200×630), SVG-Favicon und Canonical-URL. **Kein Google Analytics, keine Cookies, keine Drittanbieter-Ressourcen** (per Smoke-Test abgesichert). Bindet `CookieNotice.astro` auf allen Seiten ein.
-- `src/data/siteData.ts`: Typisierte Single Source of Truth (`SiteConfig` / `siteData`).
-- `public/`: `CNAME` (`www.glusic.de`), `logo.svg` (Wortmarke mit g-Monogramm), `favicon.svg`, `og-image.png` (Link-Vorschau).
+- `src/data/siteData.ts`: Typisierte Single Source of Truth (`SiteConfig` / `siteData`), inkl. Adresse, Einzugsgebiet und Sitemap-Seitenliste.
+- `src/lib/structuredData.ts`: JSON-LD (`ProfessionalService` mit Angeboten, `FAQPage`) aus `siteData`; Startseite übergibt es per `jsonLd`-Prop an `BaseLayout`.
+- `src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`: erzeugen `robots.txt` und `sitemap.xml` beim Build (neue Seiten in `siteData.sitemapPages` eintragen!).
+- `public/`: `CNAME` (`www.glusic.de`), `logo.svg` (Wortmarke mit g-Monogramm), `favicon.svg`, `favicon-48.png`, `apple-touch-icon.png`, `og-image.png` (Link-Vorschau).
 - `assets-src/og-image.svg`: Quelle für `og-image.png` – nach Änderungen neu rendern: `rsvg-convert -w 1200 -h 630 assets-src/og-image.svg -o public/og-image.png`.
 
 ## Verifikation
 
-- `npm run build` erzeugt statisches HTML/Assets in `dist/` (3 Seiten: `/index.html`, `/impressum/index.html`, `/datenschutz/index.html` + `CNAME` + `logo.svg` + `favicon.svg` + `og-image.png`).
+- `npm run build` erzeugt statisches HTML/Assets in `dist/` (3 Seiten: `/index.html`, `/impressum/index.html`, `/datenschutz/index.html` + `CNAME` + `logo.svg` + Favicons + `og-image.png` + `robots.txt` + `sitemap.xml`).

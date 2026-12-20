@@ -7,12 +7,14 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  jsonLd?: object[];
 }
 
 const {
   title = siteData.title,
   description = siteData.description,
   noindex = false,
+  jsonLd = [],
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, siteData.siteUrl).toString();
@@ -28,9 +30,13 @@ const ogImageUrl = new URL(siteData.ogImage.src, siteData.siteUrl).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={siteData.favicon} />
+    <link rel="icon" type="image/png" sizes="48x48" href={siteData.faviconPng} />
+    <link rel="apple-touch-icon" href={siteData.appleTouchIcon} />
+    <meta name="theme-color" content={siteData.themeColor} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteData.brand} />
     <meta property="og:locale" content={siteData.locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -46,6 +52,9 @@ const ogImageUrl = new URL(siteData.ogImage.src, siteData.siteUrl).toString();
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={siteData.ogImage.alt} />
 
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
   </head>
   <body>
     <slot />
