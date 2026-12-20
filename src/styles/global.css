@@ -672,25 +672,6 @@ button:focus-visible {
   background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
 }
 
-.speed-scores {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.speed-scores span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  border: 3px solid var(--color-primary-light);
-  color: var(--color-on-dark);
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-
 /* Illustration: Anfrage */
 .contact-pills {
   display: grid;

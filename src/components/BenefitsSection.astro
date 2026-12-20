@@ -1,39 +1,67 @@
 ---
 import { siteData } from '@/data/siteData';
+
+const [speed, contact, security] = siteData.benefits.items;
 ---
 
 <section id="vorteile" class="section" aria-labelledby="benefits-heading">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Vorteile</span>
       <h2 id="benefits-heading">{siteData.benefits.title}</h2>
       <p>{siteData.benefits.subtitle}</p>
     </div>
 
-    <div class="grid-3">
-      {siteData.benefits.items.map((item) => (
-        <article class="card">
-          <div class="icon-box" aria-hidden="true">
-            {item.icon === 'mobile' && (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="7" y="2" width="10" height="20" rx="2" />
-                <path d="M12 18h.01" stroke-linecap="round" />
-              </svg>
-            )}
-            {item.icon === 'message' && (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-            )}
-            {item.icon === 'shield' && (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            )}
+    <div class="bento">
+      <article class="bento-item bento-item--feature reveal">
+        <div class="bento-text">
+          <h3>{speed.title}</h3>
+          <p>{speed.description}</p>
+        </div>
+        <div class="bento-visual" aria-hidden="true">
+          <div class="speed-meter">
+            <div class="speed-meter-top">
+              <span>Ladezeit</span>
+              <span class="speed-meter-value">&lt; 1 s</span>
+            </div>
+            <div class="speed-bar"><span></span></div>
           </div>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-        </article>
-      ))}
+        </div>
+      </article>
+
+      <article class="bento-item reveal">
+        <div class="bento-text">
+          <h3>{contact.title}</h3>
+          <p>{contact.description}</p>
+        </div>
+        <div class="bento-visual" aria-hidden="true">
+          <div class="contact-pills">
+            <span class="contact-pill contact-pill--cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+              Jetzt anrufen
+            </span>
+            <span class="contact-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M22 7l-10 7L2 7" /></svg>
+              E-Mail schreiben
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-item reveal">
+        <div class="bento-text">
+          <h3>{security.title}</h3>
+          <p>{security.description}</p>
+        </div>
+        <ul class="shield-list" aria-label="Sicherheitsmerkmale">
+          {['SSL-verschlüsselt', 'Keine Plugins', 'Automatische Backups', 'Ohne Tracking'].map((label) => (
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </article>
     </div>
   </div>
 </section>

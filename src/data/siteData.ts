@@ -75,6 +75,11 @@ export interface SiteConfig {
     subtitle: string;
     items: BenefitItem[];
   };
+  process: {
+    title: string;
+    subtitle: string;
+    steps: { title: string; description: string }[];
+  };
   references: {
     title: string;
     subtitle: string;
@@ -142,10 +147,10 @@ export const siteData: SiteConfig = {
   },
   navigation: [
     { label: 'Vorteile', href: '#vorteile' },
+    { label: 'Ablauf', href: '#ablauf' },
     { label: 'Referenzen', href: '#referenzen' },
     { label: 'Preise', href: '#preise' },
     { label: 'FAQ', href: '#faq' },
-    { label: 'Kontakt', href: '#kontakt' },
   ],
   hero: {
     eyebrow: 'Aus Hamburg – für Selbstständige & Betriebe in ganz Deutschland',
@@ -182,6 +187,27 @@ export const siteData: SiteConfig = {
         title: 'Sicher & wartungsarm',
         description:
           'Moderne Technik ohne anfällige Plugins und Datenbanken: weniger Angriffsfläche, keine Update-Sorgen – und Spielraum für mehr, wenn Ihr Geschäft wächst.',
+      },
+    ],
+  },
+  process: {
+    title: 'So läuft’s ab',
+    subtitle: 'In drei Schritten zu Ihrer neuen Website – ohne Fachchinesisch und mit klaren Absprachen.',
+    steps: [
+      {
+        title: 'Kurzes Gespräch',
+        description:
+          'Sie erzählen, was Sie brauchen. Sie erhalten eine ehrliche Einschätzung und einen klaren Preisrahmen.',
+      },
+      {
+        title: 'Design & Umsetzung',
+        description:
+          'Wir gestalten und bauen Ihre Website und stimmen jeden Schritt mit Ihnen ab.',
+      },
+      {
+        title: 'Online & betreut',
+        description:
+          'Ihre Seite geht live – und auf Wunsch kümmern wir uns weiter um Hosting und Änderungen.',
       },
     ],
   },
