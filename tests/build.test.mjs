@@ -176,3 +176,28 @@ test('final review fixes: aria, reduced motion, print', () => {
   assert.match(html, /@media \(prefers-reduced-motion: ?reduce\)\s*\{[^@]*\.faq-icon/, 'FAQ icon must not animate with reduced motion');
   assert.match(html, /@media print\s*\{[^@]*\.js \.reveal\s*\{[^}]*opacity:\s*1/);
 });
+
+test('prices start at "ab" with a struck-through former setup price', () => {
+  const html = readDistFile('index.html');
+  const pricing = html.slice(html.indexOf('id="preise"'), html.indexOf('id="faq"'));
+  for (const price of ['ab 500 €', 'ab 300 €', 'ab 50 €']) {
+    assert.ok(pricing.includes(price), `Expected price "${price}"`);
+  }
+  assert.doesNotMatch(pricing, /1\.500 €|– 500 €/, 'No upper price limits');
+  assert.match(pricing, /<s[^>]*>[^<]*ab 1\.000 €<\/s>/, 'Former setup price is struck through');
+  assert.match(pricing, /−50 %|-50 %|50 % Rabatt/);
+  const offers = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"ProfessionalService".*?)<\/script>/)[1]).hasOfferCatalog.itemListElement;
+  assert.deepEqual(offers.map((o) => o.priceSpecification.minPrice), [500, 300, 50]);
+  for (const offer of offers) assert.equal(offer.priceSpecification.maxPrice, undefined);
+});
+
+test('legal pages link back to start-page sections and use the legal layout', () => {
+  for (const page of ['impressum/index.html', 'datenschutz/index.html']) {
+    const html = readDistFile(page);
+    assert.doesNotMatch(html, /href="#(vorteile|ablauf|referenzen|preise|faq|kontakt)"/, `${page}: nav anchors must point to /#…`);
+    assert.match(html, /href="\/#preise"/);
+    assert.match(html, /class="legal-hero/);
+    assert.match(html, /class="legal-section/);
+  }
+  assert.match(readDistFile('index.html'), /href="#preise"/, 'Start page keeps in-page anchors');
+});

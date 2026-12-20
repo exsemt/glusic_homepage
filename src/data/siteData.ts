@@ -28,6 +28,10 @@ export interface ReferenceItem {
 export interface PricingTier {
   name: string;
   price: string;
+  /** Früherer Preis, wird durchgestrichen angezeigt. */
+  originalPrice?: string;
+  /** Kurzer Hinweis zum Rabatt, z. B. „−50 %“. */
+  discountLabel?: string;
   period: string;
   featured?: boolean;
   description: string;
@@ -245,7 +249,9 @@ export const siteData: SiteConfig = {
     tiers: [
       {
         name: 'Setup & Build',
-        price: '500 € – 1.500 €',
+        price: 'ab 500 €',
+        originalPrice: 'ab 1.000 €',
+        discountLabel: '−50 %',
         period: 'einmalig',
         description:
           'Ihre neue Website schlüsselfertig – vom Konzept bis zum Go-live. Größere Projekte und Web-Anwendungen kalkulieren wir individuell.',
@@ -259,7 +265,7 @@ export const siteData: SiteConfig = {
       },
       {
         name: 'Care & Hosting (Standard)',
-        price: '300 € – 500 €',
+        price: 'ab 300 €',
         period: 'pro Jahr',
         featured: true,
         description:
